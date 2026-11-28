@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AeroVoice · Daily Vocal Warmups</title>
+<meta name="description" content="Daily vocal warmups, ear training and lessons transposed to your range, played on piano.">
+<meta name="theme-color" content="#1aa3e8" id="themeColor">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AeroVoice">
+<style>
+/* =====================================================================
+   AEROVOICE v2 — Frutiger Aero vocal studio
+   ===================================================================== */
+:root{
+  --aqua:#19b5f0; --aqua-d:#0a6fc2; --aqua-dd:#063f7a; --lime:#8be33a; --lime-d:#3a9e12;
+  --ink:#06345e; --ink-soft:#2b5d86; --ok:#35d06b; --warn:#ffb21f; --bad:#ff5a6e;
+  --font:"Segoe UI","Frutiger","Frutiger Linotype","Myriad Pro","Helvetica Neue",Ubuntu,Arial,sans-serif;
+  --r:26px;
+  --sky:linear-gradient(180deg,#0466c8 0%,#1d9bf0 22%,#5fd0ff 48%,#c6f4ff 70%,#e9fff4 100%);
+  --hillfilter:none; --sunfilter:none; --raysop:1; --auroraop:.55;
+}
+body[data-theme="eco"]{--sky:linear-gradient(180deg,#05705f 0%,#13a88a 22%,#62dcb6 46%,#c8ffd9 70%,#f3ffe6 100%);--hillfilter:saturate(1.25) hue-rotate(-8deg);--auroraop:.45}
+body[data-theme="night"]{--sky:linear-gradient(180deg,#020a26 0%,#06205a 28%,#0e4c94 58%,#2a8cc8 82%,#7fd6ef 100%);--hillfilter:brightness(.55) saturate(1.3) hue-rotate(25deg);--sunfilter:hue-rotate(170deg) brightness(.9) saturate(.4);--raysop:.35;--auroraop:.9}
+body[data-theme="sunset"]{--sky:linear-gradient(180deg,#ff6a4d 0%,#ff9a62 22%,#ffcf8f 45%,#ffe9c4 62%,#b9ecff 85%,#dcfff3 100%);--hillfilter:hue-rotate(-18deg) saturate(1.15);--auroraop:.6}
+*{box-sizing:border-box}
+html{background:#5fd0ff}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:var(--font); color:var(--ink); overflow-x:hidden;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(env(safe-area-inset-bottom) + 40px) env(safe-area-inset-left);
+  -webkit-tap-highlight-color:transparent;
+}
+button{font-family:inherit}
+
+/* ================== SCENERY ================== */
+#scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--sky);transition:background 1s}
+.rays{position:absolute;left:78%;top:6%;width:2400px;height:2400px;margin:-1200px 0 0 -1200px;opacity:var(--raysop);
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.20) 0deg 6deg,rgba(255,255,255,0) 6deg 18deg);
+  -webkit-mask:radial-gradient(circle,#000 0%,transparent 55%);mask:radial-gradient(circle,#000 0%,transparent 55%);
+  animation:spin 140s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sun{position:absolute;left:78%;top:6%;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;filter:var(--sunfilter);
+  background:radial-gradient(circle,#fff 0%,#fffbe0 18%,rgba(255,250,200,.6) 34%,rgba(255,255,255,0) 68%)}
+.flare{position:absolute;border-radius:50%;mix-blend-mode:screen}
+.f1{left:64%;top:22%;width:70px;height:70px;background:radial-gradient(circle,rgba(150,255,230,.55),rgba(150,255,230,0) 70%)}
+.f2{left:52%;top:38%;width:130px;height:130px;background:radial-gradient(circle,rgba(255,255,255,0) 40%,rgba(160,230,255,.35) 60%,rgba(255,255,255,0) 72%)}
+.f3{left:44%;top:50%;width:34px;height:34px;background:radial-gradient(circle,rgba(255,220,150,.6),rgba(255,220,150,0) 70%)}
+.cloud{position:absolute;background:#fff;border-radius:100px;filter:blur(2px);opacity:.92;animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:55%;height:180%;left:12%;bottom:20%}
+.cloud::after{width:40%;height:150%;right:12%;bottom:25%}
+body[data-theme="night"] .cloud{opacity:.18!important}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+.aurora{position:absolute;left:-10%;width:120%;height:260px;opacity:var(--auroraop);filter:blur(1px)}
+.hills{position:absolute;left:0;right:0;bottom:0;height:34vh;min-height:220px;filter:var(--hillfilter)}
+.bubble{position:absolute;bottom:-120px;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 8%,rgba(255,255,255,.25) 14%,rgba(160,235,255,.12) 45%,rgba(90,200,255,.35) 78%,rgba(255,255,255,.75) 100%);
+  box-shadow:inset 0 -6px 14px rgba(0,140,255,.25),0 4px 18px rgba(0,90,180,.12);
+  animation:rise linear infinite}
+.bubble::after{content:"";position:absolute;right:20%;bottom:16%;width:22%;height:12%;border-radius:50%;background:rgba(255,255,255,.55);transform:rotate(-35deg)}
+@keyframes rise{0%{transform:translate(0,0) scale(.8)}50%{transform:translate(28px,-55vh) scale(1)}100%{transform:translate(-20px,-120vh) scale(1.05)}}
+.sparkle{position:absolute;width:6px;height:6px;background:#fff;border-radius:50%;box-shadow:0 0 10px 3px #fff;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.1;transform:scale(.5)}50%{opacity:1;transform:scale(1.3)}}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:0;animation:twinkle 4s ease-in-out infinite}
+body[data-theme="night"] .star{opacity:1}
+
+/* ================== LAYOUT ================== */
+.wrap{position:relative;z-index:1;max-width:1260px;margin:0 auto;padding:14px 16px}
+header.bar{
+  display:flex;align-items:center;gap:14px;padding:10px 14px 10px 10px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.85) 0%,rgba(255,255,255,.45) 49%,rgba(190,240,255,.35) 51%,rgba(255,255,255,.55) 100%);
+  border:1px solid rgba(255,255,255,.95);box-shadow:0 10px 30px rgba(0,60,140,.25),inset 0 -3px 8px rgba(0,120,220,.15);
+  backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);
+}
+.logo{width:54px;height:54px;flex:none;border-radius:50%;box-shadow:0 4px 14px rgba(0,90,200,.45);background:url(icon.svg) center/cover;border:2px solid #fff}
+.brand h1{margin:0;font-size:clamp(22px,3.4vw,32px);letter-spacing:-.5px;line-height:1;
+  background:linear-gradient(180deg,#0a8de0 0%,#055fae 55%,#18a8ee 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 0 10px rgba(255,255,255,.9));font-weight:700}
+.brand small{display:block;color:var(--ink-soft);font-size:12.5px;margin-top:3px;letter-spacing:.3px}
+@media (max-width:520px){.brand small{display:none}}
+.bar .spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;font-weight:600;font-size:13px;color:#fff;
+  background:linear-gradient(180deg,#a6f05a 0%,#5cc71e 50%,#3ba60d 51%,#6fda2a 100%);border:1px solid #2f8a0b;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 8px rgba(40,120,0,.35);text-shadow:0 1px 1px rgba(0,60,0,.5);white-space:nowrap}
+.pill.blue{background:linear-gradient(180deg,#8fe2ff 0%,#22aef0 50%,#0b8fd6 51%,#38c3ff 100%);border-color:#0a6fb0;text-shadow:0 1px 1px rgba(0,40,90,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 8px rgba(0,80,160,.35)}
+.pill.mic{cursor:pointer}
+.pill.mic.off{filter:grayscale(1) brightness(1.1);opacity:.8}
+
+/* nav */
+nav.nav{display:flex;gap:8px;margin-top:14px;padding:6px;border-radius:999px;overflow-x:auto;scrollbar-width:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.25));border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 8px 22px rgba(0,60,140,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+nav.nav::-webkit-scrollbar{display:none}
+nav.nav button{flex:1;min-width:max-content;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;padding:10px 16px;border:0;border-radius:999px;background:transparent;color:var(--ink-soft);cursor:pointer;transition:background .2s}
+nav.nav button .ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:radial-gradient(circle at 35% 30%,#fff 0 12%,#c9f1ff 45%,#7fcdf0 100%);box-shadow:inset 0 -2px 4px rgba(0,80,160,.25)}
+nav.nav button.on{color:#fff;text-shadow:0 1px 2px rgba(0,40,90,.55);
+  background:linear-gradient(180deg,#7fdcff 0%,#2fb4f2 48%,#0b88d4 52%,#1fb0f5 85%,#6fe0ff 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 12px rgba(0,80,170,.35)}
+body[data-theme="night"] nav.nav{background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(225,240,255,.7))}
+@media (max-width:600px){
+  nav.nav{gap:2px;padding:4px}
+  nav.nav button{flex-direction:column;gap:2px;font-size:11px;padding:6px 2px;min-width:0}
+  header.bar{gap:8px;padding:8px 10px 8px 8px}
+  .logo{width:42px;height:42px}
+  .pill{padding:6px 9px}
+  #micPillLbl{display:none}
+  .iconbtn{width:40px;height:40px;font-size:18px}
+}
+.view{display:none}
+.view.on{display:block;animation:viewin .35s ease-out}
+@keyframes viewin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* gel buttons */
+.gel{position:relative;font:inherit;font-weight:700;cursor:pointer;color:#fff;border-radius:999px;padding:11px 22px;font-size:15px;letter-spacing:.2px;
+  border:1px solid #075a9a;text-shadow:0 1px 2px rgba(0,40,90,.55);
+  background:linear-gradient(180deg,#7fdcff 0%,#2fb4f2 48%,#0b88d4 52%,#1fb0f5 85%,#6fe0ff 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -4px 10px rgba(130,240,255,.55),0 5px 14px rgba(0,80,170,.35);
+  transition:transform .12s,filter .12s,box-shadow .12s;overflow:hidden}
+.gel::before{content:"";position:absolute;left:6%;right:6%;top:2px;height:46%;border-radius:999px 999px 40% 40%;
+  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.15));pointer-events:none}
+.gel:hover{filter:brightness(1.08) saturate(1.1);transform:translateY(-1px)}
+.gel:active{transform:translateY(1px) scale(.98);filter:brightness(.95)}
+.gel.green{border-color:#2b7f08;text-shadow:0 1px 2px rgba(20,70,0,.55);
+  background:linear-gradient(180deg,#c3ff7a 0%,#79d92e 48%,#43a812 52%,#6dd626 85%,#b8ff6d 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -4px 10px rgba(210,255,140,.55),0 5px 14px rgba(40,120,0,.35)}
+.gel.red{border-color:#a3122c;text-shadow:0 1px 2px rgba(90,0,20,.55);
+  background:linear-gradient(180deg,#ffb3c0 0%,#ff5a78 48%,#e0284c 52%,#ff4a6a 85%,#ffa0b2 100%)}
+.gel.silver{color:var(--ink);text-shadow:0 1px 0 #fff;border-color:#8fb3cc;
+  background:linear-gradient(180deg,#ffffff 0%,#eef6fb 48%,#d3e6f2 52%,#e9f5fc 100%)}
+.gel.round{width:62px;height:62px;padding:0;display:grid;place-items:center;font-size:24px}
+.gel.round.big{width:84px;height:84px;font-size:32px}
+.gel.sm{padding:7px 14px;font-size:13px}
+.gel.block{width:100%}
+.gel:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.iconbtn{width:46px;height:46px;padding:0;display:grid;place-items:center;font-size:21px}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:18px;margin-top:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+@media (max-width:1050px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.grid,.grid2,.grid3{grid-template-columns:1fr}}
+.span2{grid-column:span 2}
+@media (max-width:900px){.span2{grid-column:auto}}
+.col{display:flex;flex-direction:column;gap:18px;min-width:0}
+
+/* glass panels */
+.glass{position:relative;border-radius:var(--r);padding:18px;min-width:0;
+  background:linear-gradient(160deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.30) 40%,rgba(220,248,255,.22) 100%);
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:0 18px 40px rgba(0,60,140,.22),inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.25),inset 0 -20px 40px rgba(120,220,255,.18);
+  backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);overflow:hidden}
+body[data-theme="night"] .glass{background:linear-gradient(160deg,rgba(255,255,255,.78) 0%,rgba(225,240,255,.6) 100%)}
+.glass::before{content:"";position:absolute;left:-20%;top:-60%;width:140%;height:95%;border-radius:50%;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none;transform:rotate(-4deg)}
+.glass > *{position:relative}
+.ptitle{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:19px;font-weight:700;color:var(--aqua-dd);text-shadow:0 1px 0 rgba(255,255,255,.9)}
+.ptitle .orb{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:16px;flex:none;
+  background:radial-gradient(circle at 35% 30%,#fff 0 10%,#7de3ff 35%,#0b8fd6 100%);box-shadow:0 2px 6px rgba(0,90,180,.4),inset 0 -2px 4px rgba(0,60,140,.3)}
+.ptitle .orb.g{background:radial-gradient(circle at 35% 30%,#fff 0 10%,#c6ff86 35%,#3ba60d 100%)}
+.ptitle .orb.p{background:radial-gradient(circle at 35% 30%,#fff 0 10%,#e2d4ff 35%,#7a4fe0 100%)}
+.ptitle .orb.o{background:radial-gradient(circle at 35% 30%,#fff 0 10%,#ffe0a8 35%,#e88a0c 100%)}
+.ptitle .orb.r{background:radial-gradient(circle at 35% 30%,#fff 0 10%,#ffd0de 35%,#e0346a 100%)}
+.ptitle .sub{margin-left:auto;font-size:12px;font-weight:600;color:var(--ink-soft)}
+.muted{color:var(--ink-soft)}
+.small{font-size:13px}
+.lead{margin:0 0 12px;line-height:1.5;font-size:14.5px}
+
+/* hero */
+.hero .date{font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--aqua-d)}
+.hero h2{margin:4px 0 6px;font-size:clamp(26px,4vw,36px);line-height:1.05;letter-spacing:-.6px;
+  background:linear-gradient(180deg,#044f94,#0a8de0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rangebox{display:flex;align-items:center;gap:10px;margin:14px 0;flex-wrap:wrap}
+.rangechip{padding:8px 14px;border-radius:16px;background:rgba(255,255,255,.6);border:1px solid #fff;box-shadow:inset 0 -3px 8px rgba(0,140,220,.15);font-weight:700}
+.rangechip b{font-size:22px;color:var(--aqua-d)}
+.ringwrap{display:flex;align-items:center;gap:16px}
+.ring{width:96px;height:96px;flex:none;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .lbl{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:20px;color:var(--aqua-d)}
+.statrow{display:flex;gap:10px;flex-wrap:wrap}
+.stat{flex:1;min-width:90px;padding:10px 12px;border-radius:18px;background:rgba(255,255,255,.5);border:1px solid #fff;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--aqua-dd)}
+.stat span{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--ink-soft)}
+.gentle{display:none;align-items:center;gap:10px;padding:10px 14px;border-radius:18px;margin-top:12px;font-size:14px;line-height:1.4;
+  background:linear-gradient(180deg,rgba(255,236,190,.92),rgba(255,214,140,.7));border:1px solid #fff}
+.gentle.on{display:flex}
+
+/* lesson */
+.lesson h3{margin:0 0 6px;font-size:18px;color:var(--aqua-dd)}
+.lesson p{margin:0 0 10px;line-height:1.5}
+.tip{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:16px;background:linear-gradient(180deg,rgba(220,255,190,.75),rgba(180,240,140,.5));border:1px solid #fff;font-size:14px;line-height:1.45}
+.tip .d{font-size:20px}
+.lnav{display:flex;gap:6px;margin-left:auto}
+.lnav button{width:30px;height:30px;border-radius:50%;border:1px solid #fff;background:rgba(255,255,255,.6);cursor:pointer;font-weight:800;color:var(--aqua-d)}
+
+/* routine list */
+.tabs{display:flex;gap:6px;margin-bottom:12px;padding:4px;border-radius:999px;background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.8)}
+.tabs button{flex:1;font:inherit;font-weight:700;font-size:13.5px;padding:8px;border:0;border-radius:999px;background:transparent;color:var(--ink-soft);cursor:pointer}
+.tabs button.on{color:#fff;background:linear-gradient(180deg,#7fdcff,#0b88d4);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 6px rgba(0,80,170,.3);text-shadow:0 1px 1px rgba(0,40,90,.5)}
+.exlist{display:flex;flex-direction:column;gap:9px;max-height:600px;overflow:auto;padding:2px 4px 4px 2px}
+.catHead{font-size:11.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--aqua-d);margin:8px 4px 0}
+.excard{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:20px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%;
+  background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.42));border:1px solid #fff;
+  box-shadow:0 3px 10px rgba(0,80,160,.12);transition:transform .15s,box-shadow .15s}
+.excard:hover{transform:translateX(3px);box-shadow:0 6px 16px rgba(0,80,160,.2)}
+.excard.active{background:linear-gradient(180deg,rgba(200,245,255,.95),rgba(130,220,255,.6));box-shadow:0 0 0 2px #19b5f0,0 6px 18px rgba(0,120,220,.3)}
+.excard .num{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:19px;
+  background:radial-gradient(circle at 35% 30%,#fff 0 12%,var(--c1,#8be8ff) 40%,var(--c2,#0b8fd6) 100%);box-shadow:inset 0 -3px 6px rgba(0,0,0,.15),0 2px 6px rgba(0,80,160,.3)}
+.excard .t{flex:1;min-width:0}
+.excard .t b{display:block;font-size:15px}
+.excard .t small{color:var(--ink-soft);font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.excard .chk{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:14px;color:#fff;background:rgba(255,255,255,.6);border:2px solid rgba(10,111,194,.25)}
+.excard.done .chk{background:radial-gradient(circle at 35% 30%,#e7ffc9,#55c41a 60%,#2f8a0b);border-color:#fff}
+.cat{display:inline-block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:1px;padding:2px 8px;border-radius:999px;color:#fff;margin-right:6px;vertical-align:1px}
+
+/* player */
+.player{min-height:420px}
+.phead{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.phead .ti{flex:1;min-width:220px}
+.phead h2{margin:2px 0 4px;font-size:clamp(22px,3vw,30px);letter-spacing:-.4px;color:var(--aqua-dd);text-shadow:0 1px 0 #fff}
+.how{margin:8px 0 0;padding-left:20px;line-height:1.5;font-size:14.5px}
+.stage{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;margin-top:14px}
+@media (max-width:560px){.stage{grid-template-columns:1fr}}
+.notebubble{position:relative;width:176px;height:176px;border-radius:50%;margin:auto;display:grid;place-items:center;text-align:center;
+  background:radial-gradient(circle at 32% 26%,#fff 0 7%,rgba(255,255,255,.55) 14%,rgba(170,240,255,.35) 46%,rgba(25,160,235,.65) 85%,rgba(255,255,255,.9) 100%);
+  box-shadow:0 14px 34px rgba(0,90,180,.35),inset 0 -12px 24px rgba(0,110,210,.35);transition:transform .12s}
+.notebubble.pulse{animation:pulse .35s ease-out}
+@keyframes pulse{0%{transform:scale(1.08)}100%{transform:scale(1)}}
+.notebubble.hit{box-shadow:0 0 0 6px rgba(80,230,110,.55),0 14px 34px rgba(0,140,60,.35),inset 0 -12px 24px rgba(40,180,80,.35)}
+.notebubble .nn{font-size:52px;font-weight:800;color:#fff;line-height:1;text-shadow:0 2px 6px rgba(0,60,140,.6)}
+.notebubble .syl{font-size:16px;font-weight:700;color:var(--aqua-dd);background:rgba(255,255,255,.75);padding:3px 12px;border-radius:999px;margin-top:6px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.info{display:flex;flex-direction:column;gap:10px;min-width:0}
+.tuner{position:relative;height:46px;border-radius:999px;background:linear-gradient(90deg,rgba(255,90,110,.35),rgba(255,200,60,.35) 30%,rgba(60,220,110,.55) 45%,rgba(60,220,110,.55) 55%,rgba(255,200,60,.35) 70%,rgba(255,90,110,.35));border:1px solid #fff;box-shadow:inset 0 2px 6px rgba(0,60,120,.2)}
+.tuner .tick{position:absolute;top:6px;bottom:6px;width:2px;left:50%;background:rgba(6,52,94,.45);margin-left:-1px}
+.tuner .needle{position:absolute;top:3px;width:38px;height:38px;margin-left:-19px;left:50%;border-radius:50%;transition:left .08s linear;
+  background:radial-gradient(circle at 35% 30%,#fff 0 12%,#7de3ff 40%,#0b8fd6 100%);box-shadow:0 2px 8px rgba(0,60,140,.5);display:grid;place-items:center;font-size:10.5px;font-weight:800;color:#fff}
+.tuner .needle.ok{background:radial-gradient(circle at 35% 30%,#fff 0 12%,#c6ff86 40%,#3ba60d 100%)}
+.tuner .needle.off{opacity:.35}
+.readouts{display:flex;gap:8px;flex-wrap:wrap}
+.readout{flex:1;min-width:80px;padding:8px 10px;border-radius:16px;background:rgba(255,255,255,.55);border:1px solid #fff;text-align:center}
+.readout b{display:block;font-size:20px;color:var(--aqua-dd)}
+.readout span{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--ink-soft)}
+.controls{display:flex;align-items:center;justify-content:center;gap:14px;margin:16px 0 8px;flex-wrap:wrap}
+.toggles{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chipbtn{font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;border:1px solid #fff;cursor:pointer;color:var(--ink-soft);background:rgba(255,255,255,.5)}
+.chipbtn.on{color:#fff;background:linear-gradient(180deg,#c3ff7a,#43a812);border-color:#2b7f08;text-shadow:0 1px 1px rgba(0,60,0,.5)}
+canvas.river{display:block;width:100%;height:190px;border-radius:20px;margin-top:10px;
+  background:linear-gradient(180deg,rgba(4,60,120,.82),rgba(8,110,190,.72));border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 0 30px rgba(0,30,80,.5)}
+
+/* breath */
+.breath{display:none;flex-direction:column;align-items:center;gap:10px;padding:10px 0}
+.breath.on{display:flex}
+.bball{width:200px;height:200px;border-radius:50%;display:grid;place-items:center;text-align:center;transform:scale(.55);
+  background:radial-gradient(circle at 32% 26%,#fff 0 8%,rgba(255,255,255,.5) 15%,rgba(170,255,200,.35) 45%,rgba(40,200,120,.6) 85%,rgba(255,255,255,.9) 100%);
+  box-shadow:0 16px 40px rgba(0,120,80,.35),inset 0 -14px 26px rgba(0,140,90,.35)}
+.bball b{font-size:20px;max-width:170px;line-height:1.1;color:#fff;text-shadow:0 2px 6px rgba(0,80,40,.6);display:block}
+.bball span{font-size:40px;font-weight:800;color:#fff;text-shadow:0 2px 6px rgba(0,80,40,.6)}
+
+/* piano */
+.pianowrap{margin-top:14px;padding:12px 10px 10px;border-radius:22px;overflow-x:auto;
+  background:linear-gradient(180deg,#0d2c4e,#0a1f38 60%,#163f66);border:1px solid rgba(255,255,255,.7);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 10px 26px rgba(0,30,70,.4)}
+.piano{position:relative;display:flex;height:150px;width:max-content;margin:0 auto}
+.piano.short{height:120px}
+.wk{position:relative;width:40px;flex:none;height:100%;margin-right:2px;border-radius:0 0 9px 9px;cursor:pointer;
+  background:linear-gradient(180deg,#e6f4ff 0%,#fff 12%,#f7fbff 80%,#d9e8f5 100%);box-shadow:inset 0 -6px 0 #c4d8ea,0 2px 3px rgba(0,0,0,.4);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:9px;font-size:10.5px;font-weight:700;color:#7a9bb8;user-select:none}
+.wk.out{background:linear-gradient(180deg,#b9c9d8,#c8d5e1 80%,#a8bacb);color:#8ea3b6}
+.wk.inr::before{content:"";position:absolute;left:4px;right:4px;top:0;height:5px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#19b5f0,#8be33a)}
+.bk{position:absolute;top:0;width:26px;height:62%;z-index:2;border-radius:0 0 6px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:5px;font-size:9px;font-weight:700;color:#cfe;
+  background:linear-gradient(180deg,#2a3c50 0%,#0b1520 70%,#25384c 100%);box-shadow:inset 0 -5px 0 #32485e,inset 1px 0 0 rgba(255,255,255,.15),0 3px 4px rgba(0,0,0,.5)}
+.bk.out{opacity:.65}
+.wk.lit{background:linear-gradient(180deg,#bff1ff,#5fd0ff 60%,#19b5f0);color:#fff;box-shadow:inset 0 -3px 0 #0a8fd6,0 0 18px rgba(80,210,255,.9)}
+.bk.lit{background:linear-gradient(180deg,#7fdcff,#0b88d4 70%,#2fb4f2);box-shadow:0 0 18px rgba(80,210,255,.9)}
+.wk.sung{box-shadow:inset 0 -6px 0 #8be33a,0 0 14px rgba(139,227,58,.9)}
+.bk.sung{box-shadow:inset 0 -5px 0 #8be33a,0 0 14px rgba(139,227,58,.9)}
+.heat{font-size:9.5px;font-weight:800;padding:1px 4px;border-radius:6px;background:rgba(255,255,255,.85);color:var(--ink);margin-bottom:3px}
+
+/* ============ TRAIN ============ */
+.gamebubble{position:relative;width:220px;height:220px;margin:6px auto 12px;display:grid;place-items:center}
+.gamebubble svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.gamebubble .core{width:180px;height:180px;border-radius:50%;display:grid;place-items:center;text-align:center;transition:transform .2s,opacity .25s;
+  background:radial-gradient(circle at 32% 26%,#fff 0 7%,rgba(255,255,255,.55) 14%,rgba(170,240,255,.35) 46%,rgba(25,160,235,.65) 85%,rgba(255,255,255,.9) 100%);
+  box-shadow:0 14px 34px rgba(0,90,180,.35),inset 0 -12px 24px rgba(0,110,210,.35)}
+.gamebubble .core b{font-size:54px;color:#fff;text-shadow:0 2px 6px rgba(0,60,140,.6);line-height:1;display:block}
+.gamebubble .core span{font-size:14px;font-weight:700;color:var(--aqua-dd);background:rgba(255,255,255,.8);padding:3px 10px;border-radius:999px}
+.gamebubble.pop .core{animation:popit .5s forwards}
+@keyframes popit{0%{transform:scale(1)}40%{transform:scale(1.25);opacity:.9}100%{transform:scale(.2);opacity:0}}
+.gamebubble.miss .core{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.hint{text-align:center;font-weight:800;font-size:18px;min-height:26px;color:var(--aqua-d)}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-top:10px}
+.qbtn{font:inherit;font-weight:700;font-size:14px;padding:10px 8px;border-radius:16px;cursor:pointer;border:1px solid #fff;color:var(--ink);
+  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(220,240,255,.7));box-shadow:0 3px 8px rgba(0,80,160,.15)}
+.qbtn small{display:block;font-weight:600;font-size:11px;color:var(--ink-soft)}
+.qbtn.right{background:linear-gradient(180deg,#d8ffb8,#7fd640);color:#163d00}
+.qbtn.wrong{background:linear-gradient(180deg,#ffd0d8,#ff6f86);color:#4a0010}
+.qbtn:disabled{cursor:default}
+.bigtime{font-size:64px;font-weight:800;text-align:center;line-height:1;letter-spacing:-2px;
+  background:linear-gradient(180deg,#0a8de0,#044f94);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #fff)}
+.minibars{display:flex;align-items:flex-end;gap:5px;height:80px;padding:8px;border-radius:16px;background:rgba(255,255,255,.45);border:1px solid #fff;margin-top:10px}
+.minibars div{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#8be8ff,#0b8fd6);min-height:3px;position:relative}
+.minibars div.best{background:linear-gradient(180deg,#c6ff86,#3ba60d)}
+.minibars div span{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:9.5px;font-weight:700;color:var(--ink-soft)}
+.rangebar{position:relative;height:56px;border-radius:16px;background:rgba(255,255,255,.5);border:1px solid #fff;margin:10px 0;overflow:hidden}
+.rangebar .fill{position:absolute;top:8px;height:16px;border-radius:999px;background:linear-gradient(180deg,#c6ff86,#3ba60d);box-shadow:inset 0 2px 0 rgba(255,255,255,.6)}
+.rangebar .fill.b{top:30px;background:linear-gradient(180deg,#8be8ff,#0b8fd6)}
+.rangebar .cur{position:absolute;top:0;bottom:0;width:3px;background:#ff4f7a;box-shadow:0 0 8px #ff4f7a;transition:left .08s}
+.rangebar .lab{position:absolute;font-size:10px;font-weight:800;color:var(--ink-soft);bottom:2px}
+.selectrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.selectrow label{font-weight:700;font-size:13px}
+
+/* tools */
+.droneorb{width:150px;height:150px;border-radius:50%;margin:10px auto;display:grid;place-items:center;text-align:center;transition:box-shadow .2s,transform .3s;
+  background:radial-gradient(circle at 32% 26%,#fff 0 7%,rgba(255,255,255,.55) 14%,rgba(220,200,255,.45) 46%,rgba(122,79,224,.65) 85%,rgba(255,255,255,.9) 100%);
+  box-shadow:0 14px 34px rgba(80,40,180,.35),inset 0 -12px 24px rgba(90,50,200,.35)}
+.droneorb.live{animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.06)}}
+.droneorb.ok{box-shadow:0 0 0 8px rgba(80,230,110,.5),0 14px 34px rgba(0,140,60,.35)}
+.droneorb b{font-size:40px;color:#fff;text-shadow:0 2px 6px rgba(40,0,120,.6);display:block;line-height:1}
+.droneorb span{font-size:13px;font-weight:800;color:#3a1d8a;background:rgba(255,255,255,.8);padding:2px 9px;border-radius:999px}
+.fits{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fit{padding:6px 10px;border-radius:999px;font-weight:700;font-size:13px;background:rgba(255,255,255,.6);border:1px solid #fff}
+.fit.best{color:#fff;background:linear-gradient(180deg,#c3ff7a,#43a812);border-color:#2b7f08;text-shadow:0 1px 1px rgba(0,60,0,.5)}
+.takes{display:flex;flex-direction:column;gap:8px;margin-top:10px;max-height:260px;overflow:auto}
+.take{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;background:rgba(255,255,255,.6);border:1px solid #fff;flex-wrap:wrap}
+.take audio{flex:1;min-width:180px;height:36px}
+.take a{font-weight:700;font-size:13px;color:var(--aqua-d)}
+.recdot{width:14px;height:14px;border-radius:50%;background:#ff3b5c;box-shadow:0 0 10px #ff3b5c;display:inline-block;animation:twinkle 1s infinite}
+input[type=text],textarea{font:inherit;width:100%;padding:10px 12px;border-radius:14px;border:1px solid #9cc7e4;background:linear-gradient(180deg,#fff,#eef8fe);color:var(--ink);box-shadow:inset 0 2px 4px rgba(0,60,120,.08)}
+textarea{min-height:84px;resize:vertical}
+.customlist{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.customitem{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.6);border:1px solid #fff;font-size:14px}
+.customitem b{flex:1}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--ink-soft);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+
+/* journal */
+.feelrow{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.feel{flex:1;min-width:58px;font:inherit;padding:10px 4px;border-radius:18px;border:1px solid #fff;cursor:pointer;background:rgba(255,255,255,.55);text-align:center;font-size:12px;font-weight:700;color:var(--ink-soft);transition:transform .15s}
+.feel span{display:block;font-size:30px;line-height:1.1}
+.feel.on{background:linear-gradient(180deg,#bff1ff,#5fd0ff);color:#fff;text-shadow:0 1px 1px rgba(0,40,90,.5);transform:translateY(-3px);box-shadow:0 6px 14px rgba(0,100,200,.3)}
+.drops{display:flex;gap:6px;flex-wrap:wrap}
+.drop{width:36px;height:44px;border:0;cursor:pointer;background:none;padding:0}
+.drop svg{width:100%;height:100%}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .dow{font-size:11px;font-weight:800;text-align:center;color:var(--ink-soft);text-transform:uppercase}
+.cal .day{aspect-ratio:1;border-radius:12px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.4);font:inherit;font-size:12px;font-weight:700;color:var(--ink);cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0}
+.cal .day.today{box-shadow:0 0 0 2px var(--aqua)}
+.cal .day.empty{visibility:hidden}
+.cal .day em{font-style:normal;font-size:13px;line-height:1}
+.cal .day .ck{position:absolute;top:2px;right:3px;font-size:9px;color:#2f8a0b}
+.calhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.calhead b{flex:1;text-align:center;font-size:16px}
+.chart14{display:flex;align-items:flex-end;gap:6px;height:140px;padding:22px 10px 26px;border-radius:18px;background:rgba(255,255,255,.45);border:1px solid #fff}
+.chart14 .c{flex:1;position:relative;height:100%;display:flex;align-items:flex-end}
+.chart14 .c div{width:100%;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#c6ff86,#19b5f0);min-height:2px}
+.chart14 .c span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;color:var(--ink-soft)}
+.chart14 .c i{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:10px;font-style:normal;font-weight:800;color:var(--aqua-dd)}
+
+/* badges */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.badge{padding:16px 12px;border-radius:22px;text-align:center;background:rgba(255,255,255,.55);border:1px solid #fff;box-shadow:0 6px 16px rgba(0,80,160,.12)}
+.badge .med{width:78px;height:78px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font-size:34px;position:relative;
+  background:radial-gradient(circle at 35% 28%,#fff 0 10%,#ffe98a 30%,#f0b000 70%,#b07800 100%);
+  box-shadow:0 6px 14px rgba(160,100,0,.4),inset 0 -6px 10px rgba(120,70,0,.35),0 0 0 4px rgba(255,255,255,.8)}
+.badge .med::after{content:"";position:absolute;left:14%;top:8%;width:60%;height:36%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,0))}
+.badge b{display:block;font-size:14.5px;color:var(--aqua-dd)}
+.badge small{display:block;font-size:12px;color:var(--ink-soft);margin-top:3px;line-height:1.35}
+.badge.locked{opacity:.55}
+.badge.locked .med{filter:grayscale(1) brightness(1.15)}
+.badge .when{font-size:10.5px;font-weight:800;color:#3e9a0d;margin-top:5px;text-transform:uppercase;letter-spacing:.8px}
+.progressbar{height:16px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid #fff;overflow:hidden;margin:6px 0 14px}
+.progressbar div{height:100%;border-radius:999px;background:linear-gradient(180deg,#e9ffc9,#7fd640 50%,#43a812 51%,#8be33a);transition:width .6s}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,40,90,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal.on{display:flex}
+.modal .glass{width:min(640px,100%);max-height:90vh;overflow:auto;background:linear-gradient(160deg,rgba(255,255,255,.94),rgba(225,247,255,.88))}
+.field{display:grid;grid-template-columns:160px 1fr;gap:10px;align-items:center;margin:12px 0}
+@media (max-width:520px){.field{grid-template-columns:1fr}}
+.field label{font-weight:700;font-size:14px}
+.field .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select,input[type=range]{font:inherit}
+select{padding:9px 12px;border-radius:14px;border:1px solid #9cc7e4;background:linear-gradient(180deg,#fff,#e8f5fd);color:var(--ink);font-weight:600;min-width:110px;max-width:100%}
+input[type=range]{accent-color:var(--aqua);flex:1;min-width:120px}
+input[type=checkbox]{accent-color:var(--aqua);width:18px;height:18px;vertical-align:-3px}
+.note-help{font-size:12.5px;color:var(--ink-soft);line-height:1.45}
+.listen{font-size:13px;font-weight:700;color:var(--aqua-d);min-height:18px}
+hr.aero{border:0;height:2px;background:linear-gradient(90deg,transparent,#fff,transparent);margin:14px 0}
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.themes button{height:58px;border-radius:16px;border:2px solid #fff;cursor:pointer;font:inherit;font-size:12px;font-weight:800;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}
+.themes button.on{box-shadow:0 0 0 3px var(--aqua)}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(160%);z-index:60;padding:12px 20px;border-radius:999px;font-weight:700;color:#fff;
+  background:linear-gradient(180deg,#7fdcff,#0b88d4);border:1px solid #fff;box-shadow:0 10px 26px rgba(0,60,140,.4);transition:transform .35s cubic-bezier(.2,1.4,.4,1);text-shadow:0 1px 2px rgba(0,40,90,.5);max-width:92vw;text-align:center}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.toast.gold{background:linear-gradient(180deg,#fff1a8,#f0b000);color:#4a3000;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.confetti{position:fixed;z-index:55;pointer-events:none;border-radius:50%}
+footer{position:relative;z-index:1;text-align:center;font-size:12.5px;font-weight:600;color:#fff;text-shadow:0 1px 3px rgba(0,50,0,.9),0 0 8px rgba(0,60,0,.6);margin-top:26px}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){.rays,.cloud,.bubble,.sparkle,.star{animation:none!important}}
+</style>
+</head>
+<body data-theme="aqua">
+
+<!-- ============ FRUTIGER AERO SCENERY ============ -->
+<div id="scene" aria-hidden="true">
+  <div class="rays"></div>
+  <div class="sun"></div>
+  <div class="flare f1"></div><div class="flare f2"></div><div class="flare f3"></div>
+  <svg class="aurora" style="top:12%" viewBox="0 0 1200 260" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="sw1" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#9dffcf" stop-opacity="0"/></linearGradient>
+      <linearGradient id="sw2" x1="0" x2="1"><stop offset="0" stop-color="#7fe8ff" stop-opacity="0"/><stop offset=".5" stop-color="#c4fff0" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    </defs>
+    <path d="M0 200 C300 40 600 260 1200 60" stroke="url(#sw1)" stroke-width="14" fill="none"/>
+    <path d="M0 220 C320 80 650 250 1200 100" stroke="url(#sw2)" stroke-width="5" fill="none"/>
+    <path d="M0 240 C340 120 700 240 1200 140" stroke="url(#sw1)" stroke-width="2.5" fill="none"/>
+  </svg>
+  <svg class="aurora" style="top:48%;opacity:.4" viewBox="0 0 1200 260" preserveAspectRatio="none">
+    <path d="M0 60 C400 220 800 0 1200 180" stroke="url(#sw2)" stroke-width="22" fill="none"/>
+    <path d="M0 90 C420 230 820 30 1200 200" stroke="url(#sw1)" stroke-width="4" fill="none"/>
+  </svg>
+  <svg class="hills" viewBox="0 0 1440 320" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6f75e"/><stop offset="1" stop-color="#3aa313"/></linearGradient>
+      <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4ff7d"/><stop offset=".4" stop-color="#7fd42c"/><stop offset="1" stop-color="#2c8a0c"/></linearGradient>
+      <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    </defs>
+    <path d="M0 170 C240 80 480 120 720 150 C960 180 1200 60 1440 110 V320 H0Z" fill="url(#h1)" opacity=".85"/>
+    <path d="M0 230 C300 140 560 210 860 190 C1120 172 1300 130 1440 170 V320 H0Z" fill="url(#h2)"/>
+    <path d="M0 230 C300 140 560 210 860 190 C1120 172 1300 130 1440 170 V200 C1300 160 1120 200 860 214 C560 232 300 170 0 252Z" fill="url(#gl)"/>
+  </svg>
+</div>
+
+<div class="wrap">
+  <header class="bar">
+    <div class="logo" aria-hidden="true"></div>
+    <div class="brand"><h1>AeroVoice</h1><small>vocal studio · tuned to your range</small></div>
+    <div class="spacer"></div>
+    <span class="pill mic off" id="micPill" title="Toggle microphone">🎙 <span id="micPillLbl">Mic off</span></span>
+    <span class="pill" id="streakPill" title="Day streak">🔥 <span id="streakN">0</span></span>
+    <button class="gel green sm hidden" id="installBtn">⬇ Install</button>
+    <button class="gel iconbtn" id="openSettings" aria-label="Settings">⚙</button>
+  </header>
+
+  <nav class="nav" id="nav">
+    <button data-view="today" class="on"><span class="ic">🏠</span>Today</button>
+    <button data-view="train"><span class="ic">🎯</span>Train</button>
+    <button data-view="tools"><span class="ic">🧰</span>Tools</button>
+    <button data-view="journal"><span class="ic">📔</span>Journal</button>
+    <button data-view="badges"><span class="ic">🏆</span>Badges</button>
+  </nav>
+
+  <!-- ================= TODAY ================= -->
+  <section class="view on" id="view-today">
+  <div class="grid">
+    <div class="col">
+      <section class="glass hero">
+        <div class="date" id="todayLbl"></div>
+        <h2 id="heroTitle">Today's Session</h2>
+        <div class="muted" id="heroSub"></div>
+        <div class="rangebox">
+          <div class="rangechip">🎤 <span id="voiceLbl"></span></div>
+          <div class="rangechip"><b id="rangeLo">–</b> → <b id="rangeHi">–</b></div>
+          <div class="rangechip" id="feelChip" title="Today's check-in">🫧 check in</div>
+        </div>
+        <div class="ringwrap">
+          <div class="ring">
+            <svg width="96" height="96" viewBox="0 0 96 96">
+              <defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#19b5f0"/><stop offset="1" stop-color="#8be33a"/></linearGradient></defs>
+              <circle cx="48" cy="48" r="40" stroke="rgba(255,255,255,.7)" stroke-width="11" fill="none"/>
+              <circle id="ringArc" cx="48" cy="48" r="40" stroke="url(#rg)" stroke-width="11" fill="none" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3" style="transition:stroke-dashoffset .6s"/>
+            </svg>
+            <div class="lbl" id="ringLbl">0/7</div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:10px">
+            <button class="gel green" id="startRoutine">▶ Start full routine</button>
+            <div class="muted" style="font-size:13px" id="estTime"></div>
+          </div>
+        </div>
+        <div class="gentle" id="gentleBanner"><span style="font-size:24px">🌿</span><div><b>Gentle mode is on.</b> Today's routine is shorter, uses only easy exercises (breathing, trills, humming), and stays well inside your range. Rest if anything hurts.</div></div>
+        <hr class="aero">
+        <div class="statrow">
+          <div class="stat"><b id="statDays">0</b><span>Days done</span></div>
+          <div class="stat"><b id="statAcc">–</b><span>Avg accuracy</span></div>
+          <div class="stat"><b id="statMin">0</b><span>Minutes</span></div>
+        </div>
+      </section>
+
+      <section class="glass lesson">
+        <div class="ptitle"><span class="orb g">💡</span>Lesson of the day<div class="lnav"><button id="lPrev" aria-label="Previous lesson">‹</button><button id="lNext" aria-label="Next lesson">›</button></div></div>
+        <h3 id="lessonTitle"></h3>
+        <p id="lessonBody"></p>
+        <div class="tip"><span class="d">💧</span><div id="lessonTip"></div></div>
+        <div class="muted small" style="margin-top:8px" id="lessonIdx"></div>
+      </section>
+
+      <section class="glass">
+        <div class="tabs"><button class="on" data-tab="today">Today's routine</button><button data-tab="lib">Full library</button></div>
+        <div class="exlist" id="exlist"></div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="glass player" id="player">
+        <div class="phead">
+          <div class="ti">
+            <div id="pCat"></div>
+            <h2 id="pName">Pick an exercise</h2>
+            <div class="muted" id="pPlan"></div>
+          </div>
+          <div class="toggles">
+            <button class="chipbtn" id="micBtn">🎙 Pitch tracking: off</button>
+          </div>
+        </div>
+        <ol class="how" id="pHow"></ol>
+
+        <div id="noteStage">
+          <div class="stage">
+            <div class="info">
+              <div class="tuner" aria-label="Pitch meter"><div class="tick"></div><div class="needle off" id="needle">–</div></div>
+              <div class="readouts">
+                <div class="readout"><b id="rKey">–</b><span>Key</span></div>
+                <div class="readout"><b id="rSung">–</b><span>You're singing</span></div>
+                <div class="readout"><b id="rCents">–</b><span>Cents</span></div>
+                <div class="readout"><b id="rAcc">–</b><span>Accuracy</span></div>
+              </div>
+            </div>
+            <div class="notebubble" id="nb"><div><div class="nn" id="nbNote">♪</div><div class="syl" id="nbSyl">ready</div></div></div>
+          </div>
+          <canvas class="river" id="river" height="190"></canvas>
+        </div>
+
+        <div class="breath" id="breathStage">
+          <div class="bball" id="bball"><div><b id="bPhase">Ready</b><span id="bCount">–</span></div></div>
+          <div class="muted" id="bCycle"></div>
+        </div>
+
+        <div class="controls">
+          <button class="gel silver round" id="prevBtn" aria-label="Previous">⏮</button>
+          <button class="gel round big" id="playBtn" aria-label="Play">▶</button>
+          <button class="gel silver round" id="stopBtn" aria-label="Stop">⏹</button>
+          <button class="gel silver round" id="nextBtn" aria-label="Next">⏭</button>
+        </div>
+        <div class="toggles">
+          <button class="chipbtn" id="tempoDown">🐢 slower</button>
+          <span class="chipbtn" id="tempoLbl" style="cursor:default">tempo 100%</span>
+          <button class="chipbtn" id="tempoUp">🐇 faster</button>
+          <button class="chipbtn" id="loopBtn">🔁 loop key</button>
+          <button class="chipbtn" id="markDone">✔ mark done</button>
+        </div>
+
+        <div class="pianowrap" id="pianowrap"><div class="piano" id="piano"></div></div>
+      </section>
+    </div>
+  </div>
+  </section>
+
+  <!-- ================= TRAIN ================= -->
+  <section class="view" id="view-train">
+    <div class="grid2">
+      <section class="glass">
+        <div class="ptitle"><span class="orb">🫧</span>Bubble Pop<span class="sub" id="popBest"></span></div>
+        <p class="lead">The piano plays a note. Sing it and hold it in tune until the bubble pops. Every pop in a row raises your combo bonus. <b>Ear mode</b> hides the note name.</p>
+        <div class="gamebubble" id="popBubble">
+          <svg width="220" height="220" viewBox="0 0 220 220"><circle cx="110" cy="110" r="102" stroke="rgba(255,255,255,.6)" stroke-width="10" fill="none"/>
+            <circle id="popArc" cx="110" cy="110" r="102" stroke="#8be33a" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="640.9" stroke-dashoffset="640.9"/></svg>
+          <div class="core"><div><b id="popNote">?</b><span id="popSub">press start</span></div></div>
+        </div>
+        <div class="hint" id="popHint"></div>
+        <div class="readouts" style="margin:10px 0">
+          <div class="readout"><b id="popRound">0/10</b><span>Round</span></div>
+          <div class="readout"><b id="popScore">0</b><span>Score</span></div>
+          <div class="readout"><b id="popCombo">×0</b><span>Combo</span></div>
+          <div class="readout"><b id="popTime">–</b><span>Time</span></div>
+        </div>
+        <div class="selectrow">
+          <label for="popLevel">Level</label>
+          <select id="popLevel"><option value="1">1 · Steps (within a 3rd)</option><option value="2">2 · Leaps (within a 6th)</option><option value="3">3 · Anywhere in range</option></select>
+          <label><input type="checkbox" id="popEar"> Ear mode</label>
+        </div>
+        <div class="btnrow"><button class="gel green" id="popStart">▶ Start</button><button class="gel silver sm" id="popReplay">🔊 Replay</button><button class="gel silver sm" id="popSkip">⏭ Skip</button></div>
+      </section>
+
+      <section class="glass">
+        <div class="ptitle"><span class="orb p">👂</span>Interval Ear Quiz<span class="sub" id="quizBest"></span></div>
+        <p class="lead">Two notes play inside your range. Name the gap between them (the interval). After you answer, a well-known song that starts with that interval appears to help you remember it.</p>
+        <div class="selectrow">
+          <label for="quizLevel">Set</label>
+          <select id="quizLevel"><option value="easy">Easy · M2 M3 P4 P5 P8</option><option value="med">Medium · + m3 M6 m7</option><option value="hard">Hard · all 12</option></select>
+          <label for="quizDir">Play</label>
+          <select id="quizDir"><option value="up">Ascending</option><option value="down">Descending</option><option value="harm">Together</option><option value="mix">Mixed</option></select>
+        </div>
+        <div class="readouts" style="margin:10px 0">
+          <div class="readout"><b id="quizQ">0/10</b><span>Question</span></div>
+          <div class="readout"><b id="quizScore">0</b><span>Correct</span></div>
+          <div class="readout"><b id="quizStreak">0</b><span>In a row</span></div>
+        </div>
+        <div class="hint" id="quizMsg">Press start</div>
+        <div class="qgrid" id="quizGrid"></div>
+        <div class="btnrow" style="margin-top:12px"><button class="gel green" id="quizStart">▶ Start</button><button class="gel silver sm" id="quizReplay">🔊 Replay</button><button class="gel silver sm" id="quizNext">Next ›</button></div>
+      </section>
+
+      <section class="glass">
+        <div class="ptitle"><span class="orb o">⏱</span>Sustain Challenge<span class="sub" id="mptBest"></span></div>
+        <p class="lead">This measures how long you can hold one note (your maximum phonation time). Take a full breath, then sing a comfortable “ah” as long as you can at a steady pitch. The timer stops when your pitch drifts more than a semitone or your sound stops. Most healthy adults can hold a note for 15 seconds or more.</p>
+        <div class="bigtime" id="mptTime">0.0s</div>
+        <div class="readouts" style="margin:10px 0">
+          <div class="readout"><b id="mptNote">–</b><span>Note</span></div>
+          <div class="readout"><b id="mptStab">–</b><span>Stability</span></div>
+          <div class="readout"><b id="mptState">idle</b><span>Status</span></div>
+        </div>
+        <div class="btnrow"><button class="gel green" id="mptStart">▶ Arm & sing</button><button class="gel silver sm" id="mptStop">⏹ Stop</button></div>
+        <div class="minibars" id="mptBars"></div>
+        <div class="muted small" style="margin-top:6px">Your last 12 attempts. The best one is green.</div>
+      </section>
+
+      <section class="glass">
+        <div class="ptitle"><span class="orb g">🗺</span>Range Explorer</div>
+        <p class="lead">For 20 seconds, slide your voice smoothly from your lowest note to your highest and back, on a light “woo”. It records the lowest and highest notes you held steadily, then suggests a comfortable range to use.</p>
+        <div class="rangebar" id="rxBar"><div class="fill" id="rxYou"></div><div class="fill b" id="rxSet"></div><div class="cur" id="rxCur" style="left:-10px"></div></div>
+        <div class="legend"><span><i style="background:#43a812"></i>Detected now</span><span><i style="background:#0b8fd6"></i>Current setting</span><span><i style="background:#ff4f7a"></i>Your voice</span></div>
+        <div class="readouts" style="margin:10px 0">
+          <div class="readout"><b id="rxLow">–</b><span>Lowest</span></div>
+          <div class="readout"><b id="rxHigh">–</b><span>Highest</span></div>
+          <div class="readout"><b id="rxSpan">–</b><span>Span</span></div>
+          <div class="readout"><b id="rxClock">20</b><span>Seconds</span></div>
+        </div>
+        <div class="hint" id="rxMsg"></div>
+        <div class="btnrow"><button class="gel green" id="rxStart">▶ Start sweep</button><button class="gel silver sm hidden" id="rxApply">✔ Use as my range</button></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= TOOLS ================= -->
+  <section class="view" id="view-tools">
+    <div class="grid2">
+      <section class="glass">
+        <div class="ptitle"><span class="orb p">🎻</span>Drone Tuner</div>
+        <p class="lead">A sustained tone to sing against. Hold long notes, practice scales, or tune your intervals until any beating (a slow wobble) disappears. The orb turns green when you're within 15 cents.</p>
+        <div class="selectrow">
+          <label for="drNote">Note</label><select id="drNote"></select>
+          <label for="drMode">Voicing</label><select id="drMode"><option value="root">Root</option><option value="fifth">Root + 5th</option><option value="oct">Root + octave below</option><option value="maj">Major triad</option><option value="min">Minor triad</option></select>
+        </div>
+        <div class="droneorb" id="drOrb"><div><b id="drSung">–</b><span id="drCents">sing!</span></div></div>
+        <div class="btnrow" style="justify-content:center"><button class="gel" id="drToggle">▶ Start drone</button><button class="gel silver sm" id="drDown">−½</button><button class="gel silver sm" id="drUp">+½</button></div>
+      </section>
+
+      <section class="glass">
+        <div class="ptitle"><span class="orb o">🔑</span>Song Key Fit</div>
+        <p class="lead">Enter a song's lowest and highest notes. This works out which transpositions fit your comfortable range and which one centers the song best.</p>
+        <div class="selectrow"><label for="kfLo">Song lowest</label><select id="kfLo"></select><label for="kfHi">highest</label><select id="kfHi"></select></div>
+        <div class="selectrow"><label for="kfKey">Original key</label><select id="kfKey"></select></div>
+        <div class="rangebar" id="kfBar"><div class="fill" id="kfYou"></div><div class="fill b" id="kfSong"></div></div>
+        <div class="legend"><span><i style="background:#43a812"></i>Your range</span><span><i style="background:#0b8fd6"></i>Song, at the best key</span></div>
+        <div id="kfOut" style="margin-top:10px;line-height:1.5"></div>
+        <div class="fits" id="kfFits"></div>
+        <div class="btnrow" style="margin-top:10px"><button class="gel silver sm" id="kfPlayLo">🔊 Lowest note</button><button class="gel silver sm" id="kfPlayHi">🔊 Highest note</button></div>
+      </section>
+
+      <section class="glass">
+        <div class="ptitle"><span class="orb r">⏺</span>Practice Recorder</div>
+        <p class="lead">Record yourself, then listen back. You can include the piano in the recording so you hear yourself against the reference. Takes are kept only until you close the app, so download the ones you want to keep.</p>
+        <div class="selectrow"><label><input type="checkbox" id="recPiano" checked> Include piano in recording</label></div>
+        <div class="btnrow"><button class="gel red" id="recBtn">⏺ Record</button><span id="recStatus" class="muted small"></span></div>
+        <div class="takes" id="takes"></div>
+      </section>
+
+      <section class="glass">
+        <div class="ptitle"><span class="orb g">🛠</span>Exercise Builder</div>
+        <p class="lead">Write a pattern as scale degrees: <code>1 3 5 8 5 3 1</code>. Use <code>b</code> or <code>#</code> for flats and sharps (<code>b3</code>, <code>#4</code>), <code>9</code>–<code>15</code> for notes above the octave, and <code>_5</code> for a note below the starting note. Your exercises are moved into your range automatically, the same way the built-in ones are.</p>
+        <div class="field" style="margin:8px 0"><label for="cbName">Name</label><input type="text" id="cbName" placeholder="My Turn Figure" maxlength="40"></div>
+        <div class="field" style="margin:8px 0"><label for="cbPat">Pattern</label><input type="text" id="cbPat" placeholder="1 2 3 2 1 _7 1" maxlength="120"></div>
+        <div class="field" style="margin:8px 0"><label for="cbSyl">Syllable</label><input type="text" id="cbSyl" placeholder="Nee" maxlength="24"></div>
+        <div class="selectrow">
+          <label for="cbTempo">Tempo</label><select id="cbTempo"><option value=".7">Slow</option><option value=".42" selected>Medium</option><option value=".26">Fast</option><option value=".17">Very fast</option></select>
+          <label for="cbZone">Range</label><select id="cbZone"><option value="comfort">Comfortable</option><option value="full">Full range</option><option value="low">Lower</option><option value="high">Upper</option></select>
+          <label><input type="checkbox" id="cbStacc"> Staccato</label>
+        </div>
+        <div class="listen" id="cbMsg"></div>
+        <div class="btnrow"><button class="gel silver sm" id="cbPreview">🔊 Preview</button><button class="gel green sm" id="cbSave">＋ Save to library</button></div>
+        <div class="customlist" id="customList"></div>
+      </section>
+
+      <section class="glass span2">
+        <div class="ptitle"><span class="orb">🌡</span>Pitch Accuracy Map<span class="sub" id="amSum"></span></div>
+        <p class="lead">Every time you sing with pitch tracking on, AeroVoice records how close you got to each note. Green keys are reliable, red keys need work. The small label shows whether you tend to sing that note flat (♭) or sharp (♯), in cents.</p>
+        <div class="pianowrap"><div class="piano short" id="amPiano"></div></div>
+        <div class="legend"><span><i style="background:#3fcf5a"></i>≥ 80% on pitch</span><span><i style="background:#ffc93a"></i>50–79%</span><span><i style="background:#ff6f86"></i>&lt; 50%</span><span><i style="background:#c8d5e1"></i>not enough data</span></div>
+        <div class="btnrow" style="margin-top:10px"><button class="gel silver sm" id="amReset">Reset map</button></div>
+      </section>
+
+      <section class="glass span2">
+        <div class="ptitle"><span class="orb">💾</span>Backup & Restore</div>
+        <p class="lead">Everything is saved on this device: settings, streaks, journal, badges, custom exercises and the accuracy map. Export a backup file to move it to another device or keep it safe.</p>
+        <div class="btnrow"><button class="gel" id="bkExport">⬇ Export backup</button><label class="gel silver" style="cursor:pointer">⬆ Import backup<input type="file" id="bkImport" accept="application/json,.json" hidden></label></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= JOURNAL ================= -->
+  <section class="view" id="view-journal">
+    <div class="grid2">
+      <section class="glass">
+        <div class="ptitle"><span class="orb">🫧</span>Today's check-in</div>
+        <p class="lead">How does your voice feel? If you pick Hoarse or Tired, <b>Gentle mode</b> switches today's routine to easy, low-effort exercises.</p>
+        <div class="feelrow" id="feelRow"></div>
+        <hr class="aero">
+        <div class="ptitle" style="font-size:16px;margin-bottom:6px"><span class="orb" style="width:26px;height:26px;font-size:13px">💧</span>Hydration <span class="sub" id="waterLbl"></span></div>
+        <div class="drops" id="drops"></div>
+        <hr class="aero">
+        <label for="jNote" style="font-weight:700;font-size:14px">Notes for today</label>
+        <textarea id="jNote" placeholder="What felt easy? What felt tight? Songs you're working on…" style="margin-top:6px"></textarea>
+      </section>
+
+      <section class="glass">
+        <div class="ptitle"><span class="orb g">📅</span>Practice calendar</div>
+        <div class="calhead"><button class="gel silver sm" id="calPrev">‹</button><b id="calTitle"></b><button class="gel silver sm" id="calNext">›</button></div>
+        <div class="cal" id="cal"></div>
+        <div id="calInfo" class="muted small" style="margin-top:10px;min-height:40px;line-height:1.45"></div>
+      </section>
+
+      <section class="glass span2">
+        <div class="ptitle"><span class="orb o">📈</span>Last 14 days · minutes practiced</div>
+        <div class="chart14" id="chart14"></div>
+        <div class="statrow" style="margin-top:14px">
+          <div class="stat"><b id="jsTotal">0</b><span>Total minutes</span></div>
+          <div class="stat"><b id="jsSessions">0</b><span>Days practiced</span></div>
+          <div class="stat"><b id="jsFeel">–</b><span>Avg voice feel</span></div>
+          <div class="stat"><b id="jsMpt">–</b><span>Best sustain</span></div>
+          <div class="stat"><b id="jsPop">–</b><span>Best pop score</span></div>
+          <div class="stat"><b id="jsBest">0</b><span>Best streak</span></div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= BADGES ================= -->
+  <section class="view" id="view-badges">
+    <section class="glass" style="margin-top:18px">
+      <div class="ptitle"><span class="orb o">🏆</span>Achievements<span class="sub" id="badgeCount"></span></div>
+      <div class="progressbar"><div id="badgeBar" style="width:0"></div></div>
+      <div class="badges" id="badges"></div>
+    </section>
+  </section>
+
+  <footer>Use headphones when pitch tracking is on so the mic hears you, not the piano. Stop if anything hurts — warmups should feel easy.</footer>
+</div>
+
+<!-- ============ SETTINGS ============ -->
+<div class="modal" id="settings" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+  <div class="glass">
+    <div class="ptitle" id="setTitle"><span class="orb">⚙</span>Settings</div>
+    <div class="field"><label for="sVoice">Voice type</label>
+      <select id="sVoice"></select></div>
+    <div class="field"><label for="sLow">Lowest comfortable note</label>
+      <div><div class="row"><select id="sLow"></select><button class="gel silver sm" id="detLow">🎙 Detect</button></div><div class="listen" id="detLowMsg"></div></div></div>
+    <div class="field"><label for="sHigh">Highest comfortable note</label>
+      <div><div class="row"><select id="sHigh"></select><button class="gel silver sm" id="detHigh">🎙 Detect</button></div><div class="listen" id="detHighMsg"></div></div></div>
+    <p class="note-help">Pick notes you can sing <b>easily</b>, not your absolute extremes. Warmups stay a couple of semitones inside these limits; range-building exercises use all of it. “Detect” listens for 3 seconds — hold a steady “ah”. Or use <b>Train → Range Explorer</b>.</p>
+    <hr class="aero">
+    <div class="field"><label>Theme</label>
+      <div class="themes" id="themes">
+        <button data-theme="aqua" style="background:linear-gradient(180deg,#0466c8,#5fd0ff 55%,#7fd42c)">Aqua</button>
+        <button data-theme="eco" style="background:linear-gradient(180deg,#05705f,#62dcb6 55%,#5cc71e)">Eco</button>
+        <button data-theme="night" style="background:linear-gradient(180deg,#020a26,#0e4c94 60%,#1d5a3a)">Aurora</button>
+        <button data-theme="sunset" style="background:linear-gradient(180deg,#ff6a4d,#ffcf8f 55%,#8fc43a)">Sunset</button>
+      </div></div>
+    <div class="field"><label for="sLen">Session length</label>
+      <select id="sLen"><option value="quick">Quick · 4 exercises</option><option value="standard">Standard · 7 exercises</option><option value="extended">Extended · 10 exercises</option></select></div>
+    <div class="field"><label for="sGentle">Gentle mode</label>
+      <select id="sGentle"><option value="auto">Auto (from check-in)</option><option value="on">Always on</option><option value="off">Off</option></select></div>
+    <div class="field"><label for="sNames">Note names</label>
+      <select id="sNames"><option value="letters">Letters (C D E)</option><option value="solfege">Fixed-do solfège (Do Re Mi)</option></select></div>
+    <div class="field"><label for="sStep">Key change</label>
+      <select id="sStep"><option value="1">Half-step (classic)</option><option value="2">Whole-step (quicker)</option></select></div>
+    <div class="field"><label for="sDir">Direction</label>
+      <select id="sDir"><option value="updown">Up, then back down</option><option value="up">Up only</option></select></div>
+    <div class="field"><label for="sCue">Cue chord</label>
+      <select id="sCue"><option value="1">Play chord before each key</option><option value="0">No chord</option></select></div>
+    <div class="field"><label for="sVol">Piano volume</label>
+      <div class="row"><input type="range" id="sVol" min="0" max="100"><span id="sVolLbl"></span></div></div>
+    <div class="field"><label for="sAuto">Routine mode</label>
+      <select id="sAuto"><option value="1">Auto-advance to next exercise</option><option value="0">Stop after each exercise</option></select></div>
+    <hr class="aero">
+    <div class="row" style="display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap">
+      <button class="gel silver sm" id="resetProg">Reset progress</button>
+      <button class="gel green" id="closeSettings">Save & close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CHECK-IN ============ -->
+<div class="modal" id="checkin" role="dialog" aria-modal="true" aria-labelledby="ciTitle">
+  <div class="glass" style="width:min(520px,100%)">
+    <div class="ptitle" id="ciTitle"><span class="orb">🫧</span>Quick check-in</div>
+    <p class="lead">How does your voice feel right now? Your answer adjusts today's routine.</p>
+    <div class="feelrow" id="ciRow"></div>
+    <div class="btnrow" style="margin-top:14px;justify-content:flex-end"><button class="gel silver sm" id="ciSkip">Skip</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   1. CORE HELPERS & STORAGE
+   ===================================================================== */
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const LS={get:(k,d)=>{try{const v=localStorage.getItem('av_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem('av_'+k,JSON.stringify(v))}catch(e){}}};
+const S=Object.assign({voice:'baritone',lo:45,hi:65,step:1,dir:'updown',cue:1,vol:75,auto:1,tempo:1,theme:'aqua',len:'standard',gentle:'auto',names:'letters'},LS.get('settings',{}));
+const saveS=()=>LS.set('settings',S);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const LETTERS=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+const SOLF=['Do','Do♯','Re','Re♯','Mi','Fa','Fa♯','Sol','Sol♯','La','La♯','Si'];
+const pc=m=>((m%12)+12)%12;
+const nnShort=m=>(S.names==='solfege'?SOLF:LETTERS)[pc(m)];
+const nn=m=>nnShort(m)+(Math.floor(m/12)-1);
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+const ftom=f=>69+12*Math.log2(f/440);
+const isBlack=m=>[1,3,6,8,10].includes(pc(m));
+const keyOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const todayKey=()=>keyOf(new Date());
+const dayNum=()=>{const d=new Date();return Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()/864e5)};
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function fmtTime(s){s=Math.round(s);const m=Math.floor(s/60),r=s%60;return m?m+' min'+(r?' '+r+' s':''):r+' s'}
+
+/* daily log: {date:{sec,feel,water,note,ex:[]}} */
+const LOG=LS.get('log',{});let logDirty=false;
+function dayLog(k=todayKey()){return LOG[k]||(LOG[k]={sec:0,feel:0,water:0,note:'',ex:[]})}
+function saveLog(){LS.set('log',LOG);logDirty=false}
+setInterval(()=>{if(logDirty)saveLog()},4000);
+window.addEventListener('pagehide',()=>{if(logDirty)saveLog();if(statsDirty)LS.set('nstats',NSTATS);LS.set('droneSec',droneSec)});
+
+/* =====================================================================
+   2. CONTENT: VOICES, CATEGORIES, EXERCISES, LESSONS, INTERVALS
+   ===================================================================== */
+const VOICES={
+  bass:{label:'Bass',lo:40,hi:62}, baritone:{label:'Baritone',lo:45,hi:65}, tenor:{label:'Tenor',lo:48,hi:69},
+  countertenor:{label:'Countertenor',lo:55,hi:74}, alto:{label:'Alto',lo:53,hi:74}, mezzo:{label:'Mezzo-soprano',lo:57,hi:77},
+  soprano:{label:'Soprano',lo:60,hi:81}, custom:{label:'Custom'}
+};
+const CATS={
+  breath:{label:'Breath',c1:'#c6ffe0',c2:'#1fae6a',col:'#21a865'},
+  sovt:{label:'SOVT',c1:'#bff1ff',c2:'#0b8fd6',col:'#0b8fd6'},
+  resonance:{label:'Resonance',c1:'#e2d4ff',c2:'#7a4fe0',col:'#7a4fe0'},
+  vowels:{label:'Vowels',c1:'#ffe7b8',c2:'#e88a0c',col:'#de8106'},
+  agility:{label:'Agility',c1:'#ffd0de',c2:'#e0346a',col:'#d92d63'},
+  range:{label:'Range',c1:'#d4ffa0',c2:'#46a80f',col:'#3e9a0d'},
+  cooldown:{label:'Cool-down',c1:'#d7f4ff',c2:'#3a7fb8',col:'#3a7fb8'},
+  custom:{label:'Custom',c1:'#fff3b0',c2:'#d4a000',col:'#c49300'}
+};
+const ORDER=['breath','sovt','resonance','vowels','agility','range','cooldown'];
+
+/* Every pitched exercise has a distinct pattern. zone: comfort | full | low | high. dir:'down' descends. */
+const BUILTIN=[
+ {id:'b1',cat:'breath',icon:'🫧',name:'Bubble Breath 4-4-8',type:'breath',phases:[['Inhale (low & wide)',4],['Suspend',4],['Exhale on “sss”',8]],cycles:4,
+  how:['Hands on lower ribs; let them expand sideways as you inhale through the nose.','Suspend — don\'t lock the throat, just pause.','Release a thin, even “sss” for the full count. Keep ribs open as long as you can.']},
+ {id:'b2',cat:'breath',icon:'🧊',name:'Box Breathing',type:'breath',phases:[['Inhale',4],['Hold',4],['Exhale',4],['Hold',4]],cycles:4,
+  how:['Shoulders down, sternum lifted.','Even counts in every phase — this calms the larynx before singing.','Exhale through pursed lips.']},
+ {id:'b3',cat:'breath',icon:'🐍',name:'Hiss Endurance',type:'breath',phases:[['Quick low inhale',3],['Steady hiss',15],['Recover',4]],cycles:3,
+  how:['Take a silent, low breath — belly and back expand.','Hiss at one constant volume. If it wobbles, you\'re pushing or collapsing.','Over weeks, extend the hiss toward 25–30 s.']},
+ {id:'b4',cat:'breath',icon:'⚡',name:'Pulsed “Sh” Engine',type:'breath',phases:[['Inhale',3],['Pulse “sh-sh-sh” from the belly',8],['Rest',3]],cycles:4,
+  how:['Each “sh” is a small inward kick of the abs.','Let the inhale happen by itself between pulses.','This wakes up the support muscles used for onsets.']},
+ {id:'b5',cat:'breath',icon:'🌴',name:'Side-Stretch Breath',type:'breath',phases:[['Inhale, arm overhead, lean left',4],['Hold the stretch',2],['Exhale, return to center',6],['Inhale, lean right',4],['Hold',2],['Exhale, center',6]],cycles:2,
+  how:['Reach one arm over your head and lean away from it.','Breathe into the stretched side; feel the ribs open.','This frees the intercostals for the rest of the session.']},
+
+ {id:'s1',cat:'sovt',icon:'💨',name:'Lip Trill 5-Tone Scale',pattern:[0,2,4,5,7,5,4,2,0],syl:'Brrr',beat:.34,zone:'comfort',
+  how:['Loose lips, light finger pressure on the cheeks if the trill stalls.','Keep the airflow steady — the trill is your pressure gauge.','Don\'t reach for the top note; let the trill carry you.']},
+ {id:'s2',cat:'sovt',icon:'🥤',name:'Straw Fifth Swings',pattern:[0,7,0,7,0],syl:'oo · straw',beat:.55,zone:'comfort',legato:true,
+  how:['Sing “oo” through a narrow straw (or tightly pursed lips).','Swing smoothly between root and fifth — slide, don\'t step.','You should feel buzzing at the lips and almost nothing in the throat.']},
+ {id:'s3',cat:'sovt',icon:'🌀',name:'Tongue Trill 1-3-5',pattern:[0,4,7,4,0],syl:'Rrr',beat:.42,zone:'comfort',
+  how:['Rolled “r” with a relaxed jaw.','Can\'t roll? Use a lip trill instead.','Keep volume moderate and even across the pattern.']},
+ {id:'s4',cat:'sovt',icon:'🎐',name:'Ng Siren Octave',pattern:[0,12,0],syl:'Ng (siren)',beat:.9,zone:'comfort',legato:true,
+  how:['Back of tongue touches soft palate as in “sing”.','Slide continuously up and down like a siren.','Let the voice thin out on top instead of pushing.']},
+ {id:'s5',cat:'sovt',icon:'🐝',name:'V-Buzz Turn',pattern:[0,2,0,-1,0],syl:'Vvv',beat:.36,zone:'comfort',legato:true,
+  how:['Top teeth lightly on lower lip, voiced “vvv”.','The buzz should tickle the lips — that\'s back-pressure working.','Keep the little turn figure smooth and connected.']},
+
+ {id:'r1',cat:'resonance',icon:'🔔',name:'Ng → Ah Cascade',pattern:[0,4,7,5,4,2,0],syl:'Ng-ah',beat:.44,zone:'comfort',
+  how:['Start on “ng”, then open to “ah” without losing the buzz.','The vibration should stay forward in the mask.','Keep the jaw dropped and released.']},
+ {id:'r2',cat:'resonance',icon:'🫐',name:'Mum-Mum Octave Arpeggio',pattern:[0,4,7,12,7,4,0],syl:'Mum',beat:.4,zone:'comfort',
+  how:['Each “m” resets resonance in the lips and nose.','Light and bouncy, speech-level volume.','Feel the buzz in the lips on every note.']},
+ {id:'r3',cat:'resonance',icon:'😜',name:'Bratty “Nay” 1-3-5-6',pattern:[0,4,7,9,7,4,0],syl:'Nay',beat:.36,zone:'comfort',
+  how:['Bright, nasal, slightly whiny “nay” — like a cartoon kid.','The twang narrows the vocal tract so high notes need less push.','Keep it small; this is not about volume.']},
+ {id:'r4',cat:'resonance',icon:'🍬',name:'Hum & Chew',pattern:[0,2,4,2,0],syl:'Mmm (chew)',beat:.55,zone:'comfort',
+  how:['Hum while lazily chewing an imaginary caramel.','The chewing releases jaw and tongue tension.','Keep the hum loose and buzzy.']},
+
+ {id:'v1',cat:'vowels',icon:'🌈',name:'Five-Vowel Sustain',pattern:[0,0,0,0,0],syls:['Mee','May','Mah','Moh','Moo'],beat:.85,zone:'comfort',step:2,legato:true,
+  how:['One pitch, five vowels — keep the tone identical across them.','Only lips and tongue move; the throat stays still.','Listen for “Mah” not spreading or “Moo” going breathy.']},
+ {id:'v2',cat:'vowels',icon:'🎨',name:'Minor Vowel Ladder',pattern:[0,3,7,3,0],syls:['Ee','Eh','Ah','Oh','Oo'],beat:.52,zone:'comfort',legato:true,
+  how:['Minor triad — change vowel on each note without changing the space.','Imagine one continuous tube of sound.','Connect smoothly — no bumps between vowels.']},
+ {id:'v3',cat:'vowels',icon:'🌊',name:'Messa di Voce',pattern:[0],syl:'Ah  soft→loud→soft',beat:5,zone:'comfort',step:2,legato:true,
+  how:['Start pianissimo, swell to forte, then return to pianissimo — all on one breath.','Pitch must not change as volume changes.','Stop the crescendo before anything squeezes.']},
+ {id:'v4',cat:'vowels',icon:'🍃',name:'Yah Turn & Descend',pattern:[7,9,7,5,4,2,0],syl:'Yah',beat:.38,zone:'comfort',legato:true,
+  how:['The “y” keeps the tongue forward and the vowel bright.','Connect every note like one long line.','Keep the jaw from bouncing on each “yah”.']},
+ {id:'v5',cat:'vowels',icon:'🎡',name:'Diphthong Climb',pattern:[0,2,4,5,7],syls:['Eye','Ow','Ay','Oy','You'],beat:.6,zone:'comfort',legato:true,
+  how:['Sustain the FIRST vowel of each diphthong; move to the second only at the very end.','“Eye” = mostly “ah”, “Ow” = mostly “ah”, “Ay” = mostly “eh”.','This is how pros keep vowels pure in songs.']},
+
+ {id:'a1',cat:'agility',icon:'🏃',name:'9-Tone Run',pattern:[0,2,4,5,7,9,11,12,14,12,11,9,7,5,4,2,0],syl:'Ah',beat:.17,zone:'comfort',
+  how:['Light and quick — think “flick”, not “carry”.','Accent the first note of each group of four if it helps.','If it gets muddy, slow the tempo with 🐢.']},
+ {id:'a2',cat:'agility',icon:'🎈',name:'Staccato “Ha” Double Bounce',pattern:[0,4,7,4,0,4,7,4,0],syl:'Ha',beat:.3,zone:'comfort',stacc:true,
+  how:['Short, bouncy notes powered by a tiny abdominal kick.','Clean onsets — no glottal click, no breathy “h” leak.','Release the breath completely between notes.']},
+ {id:'a3',cat:'agility',icon:'🎢',name:'Rossini Double Run',pattern:[0,2,4,5,7,5,4,2,0,2,4,5,7,5,4,2,0],syl:'Lah',beat:.15,zone:'comfort',
+  how:['Two loops on one breath.','Keep the “l” light — the tongue tip just taps.','Even rhythm beats speed.']},
+ {id:'a4',cat:'agility',icon:'🏀',name:'Ga Broken Thirds',pattern:[0,4,2,5,4,7,5,2,0],syl:'Ga',beat:.24,zone:'comfort',stacc:true,
+  how:['The “g” releases the back of the tongue each note.','Broken thirds train your ear to skip, not just step.','Keep the soft palate lifted, like the start of a yawn.']},
+ {id:'a5',cat:'agility',icon:'🐛',name:'Chromatic Creep',pattern:[0,1,2,3,4,3,2,1,0],syl:'Nee',beat:.26,zone:'comfort',legato:true,
+  how:['Half-steps are tiny — aim for precision, not speed.','Turn pitch tracking on; this one exposes drift instantly.','Keep “Nee” bright and forward.']},
+
+ {id:'g1',cat:'range',icon:'🚀',name:'Octave Leap & Scale Down',pattern:[0,12,11,9,7,5,4,2,0],syl:'Wee-oo',beat:.3,zone:'full',
+  how:['Jump to the octave on “wee”, roll down on “oo”.','Aim for the top note lightly — don\'t carry chest weight up.','This bridges registers through the passaggio.']},
+ {id:'g2',cat:'range',icon:'🌋',name:'Octave-and-a-Half Arpeggio',pattern:[0,4,7,12,16,19,16,12,7,4,0],syl:'Goo',beat:.3,zone:'full',
+  how:['“Goo” keeps the larynx stable and the soft palate up.','Let the voice change color as it rises; don\'t force one sound.','Skip keys that feel strained — tap ⏭.']},
+ {id:'g3',cat:'range',icon:'🦉',name:'Hooty “Woo” Head Voice',pattern:[0,7,12,7,0],syl:'Woo (hooty)',beat:.46,zone:'high',legato:true,
+  how:['Owl-like, light, slightly breathy “woo”.','Explore the top of your range without volume.','Great for blending head voice into your mix.']},
+ {id:'g4',cat:'range',icon:'🪨',name:'Chest Floor Builder',pattern:[0,-1,-3,-5,-7,-5,-3,-1,0],syl:'Duh',beat:.42,zone:'low',
+  how:['Dopey, relaxed “duh” in speech-like chest voice.','Don\'t press the larynx down to reach low notes.','Volume moderate; let the low notes be quiet if needed.']},
+ {id:'g5',cat:'range',icon:'🌠',name:'Twelfth Siren',pattern:[0,19,0],syl:'Wee (siren)',beat:1.1,zone:'full',legato:true,
+  how:['One long slide up an octave and a fifth, then back.','Go light at the top — volume shrinks as pitch rises.','If it flips, that\'s fine: smooth the flip a little each day.']},
+
+ {id:'c1',cat:'cooldown',icon:'🌙',name:'Descending Hum',pattern:[7,5,4,2,0],syl:'Mmm',beat:.55,zone:'comfort',dir:'down',legato:true,
+  how:['Gentle hum, lips lightly together.','Let each note get softer and easier.','Finish with a quiet sigh.']},
+ {id:'c2',cat:'cooldown',icon:'🍂',name:'Lip-Trill Cascade',pattern:[12,7,4,0],syl:'Brrr',beat:.5,zone:'comfort',dir:'down',legato:true,
+  how:['Easy lip trill sliding down the arpeggio.','Reset everything to neutral speaking position.','No effort at all — let gravity do the work.']},
+ {id:'c3',cat:'cooldown',icon:'☁️',name:'Sigh Glides',pattern:[7,0],syl:'Haaah (sigh)',beat:.95,zone:'comfort',dir:'down',legato:true,
+  how:['A relieved, breathy sigh from the upper note to the lower.','Open throat, soft jaw.','This returns the larynx to rest position.']},
+ {id:'c4',cat:'cooldown',icon:'😮‍💨',name:'Yawn-Sigh “Oo”',pattern:[5,0],syl:'Oo (yawn)',beat:.95,zone:'comfort',dir:'down',legato:true,
+  how:['Start with an inner yawn sensation.','Sigh down on “oo” through it.','Loose, quiet, done.']},
+ {id:'c5',cat:'cooldown',icon:'🛌',name:'Lullaby Turn',pattern:[4,2,0,-1,0],syl:'Loo',beat:.6,zone:'comfort',dir:'down',legato:true,
+  how:['Sing as if putting someone to sleep.','Barely-there volume, totally connected.','Speak a sentence afterward — it should feel easy and clear.']}
+];
+let CUSTOM=LS.get('custom',[]);
+const allEx=()=>BUILTIN.concat(CUSTOM);
+const findEx=id=>allEx().find(e=>e.id===id);
+
+const LESSONS=[
+ {t:'Support is a balance, not a squeeze',b:'Breath support means slowing the exhale by keeping the ribs expanded, not by tightening your abs into a brick. The goal is steady, matched airflow to the vocal folds — enough to vibrate, not so much that they get blown apart or pressed shut.',tip:'During any hiss exercise, notice whether your ribs collapse in the first two seconds. That\'s the habit to break.'},
+ {t:'Why lip trills work',b:'Semi-occluded vocal tract (SOVT) exercises create back-pressure above the folds, which helps them vibrate efficiently with less collision. That\'s why trills and straw work feel easy at pitches that are hard on open vowels.',tip:'If a passage feels hard in a song, sing it on a lip trill first, then on “oo”, then on the words.'},
+ {t:'The passaggio isn\'t a wall',b:'Register transitions happen because the balance of muscles that shorten and lengthen the folds shifts. Cracks usually come from carrying too much chest weight too high. Lighter volume and narrower vowels through the transition let the shift happen smoothly.',tip:'On octave leaps, aim for a smaller, lighter top note than you think you need.'},
+ {t:'Vowels are your tuning knobs',b:'Every vowel has its own resonance shape. Slightly narrowing bright vowels (“ah” toward “uh”) as you go higher is called vowel modification — it keeps resonance aligned with pitch and avoids the shouty spread.',tip:'In the vowel ladder, try making “Ah” a touch darker on the higher notes.'},
+ {t:'Clean onsets',b:'There are three onset types: breathy (air before tone), glottal (folds pressed then released — a click), and balanced (air and closure simultaneous). Balanced onsets are the healthiest default for sustained singing.',tip:'Staccato “Ha” trains balanced onsets: aim for no click and no audible air leak.'},
+ {t:'Twang is free volume',b:'Narrowing the aryepiglottic sphincter adds a bright frequency band around 2–4 kHz that the ear finds loud. Twang lets you be heard without pushing more air or pressure.',tip:'The bratty “Nay” should feel annoyingly bright — that\'s the target.'},
+ {t:'Larynx height',b:'A larynx that rises sharply with pitch usually signals the swallowing muscles taking over. You don\'t need to push it down — sounds like “goo” and “woo” keep it naturally stable.',tip:'Put a fingertip lightly on your Adam\'s apple during the “Goo” arpeggio and notice if it shoots up.'},
+ {t:'Agility comes from lightness',b:'Fast runs need less mass in the folds. Heavy, loud runs smear because big vibrating mass can\'t change pitch quickly. Practice runs light and slow, then speed up.',tip:'Drop the tempo to 80% for runs and make every note audible.'},
+ {t:'Hydration is systemic',b:'The vocal folds are hydrated from the inside out — water you drink today helps over hours, not seconds. Steam inhalation is the fastest route to surface hydration.',tip:'Room is dry? A few minutes of steam before warming up makes trills easier.'},
+ {t:'Warm up, then cool down',b:'Warmups increase blood flow and fold pliability; cool-downs return the larynx to its resting speech position after high or loud singing. Skipping cool-downs is a common cause of next-day hoarseness.',tip:'Always finish with a descending hum or sighs, even after a short session.'},
+ {t:'Pitch accuracy is listening',b:'Most off-pitch singing is a perception or anticipation problem, not a muscle problem. Audiate — hear the note in your head — before you sing it.',tip:'Play Bubble Pop in Ear mode: you can\'t see the note, so you have to hear it first.'},
+ {t:'Mix is a coordination',b:'“Mixed voice” is not a separate register; it\'s a balance of thyroarytenoid (chest) and cricothyroid (head) activity. You build it by blending from both sides: bringing head voice down and lightening chest voice up.',tip:'Hooty “Woo” on the way down, then “Nay” on the way up — same notes, meeting in the middle.'},
+ {t:'Range grows at the edges, slowly',b:'Comfortable range expands by consistent, easy work near the edges — not by straining to hit extremes. Pain, scratchiness, or loss of high notes the next day mean back off.',tip:'Run the Range Explorer once a month; small gains are real gains.'},
+ {t:'Posture without stiffness',b:'Aligned posture — ears over shoulders over hips, knees soft — lets the breathing muscles work freely. Military-rigid posture locks the ribs and neck just as badly as slouching.',tip:'Before you start, roll your shoulders back and down three times and unlock your knees.'},
+ {t:'Intervals are the bones of melody',b:'Every melody is a chain of intervals. Singers who can name and pre-hear intervals sight-read faster, learn songs quicker, and land leaps in tune because they know the distance before they jump.',tip:'Do one round of the Interval Ear Quiz daily — five minutes compounds fast.'},
+ {t:'Tuning against a drone',b:'When two pitches are slightly out of tune you hear “beating” — a slow wobble. Singing against a steady drone trains you to hear and eliminate that wobble, which is the core skill of singing in tune with others.',tip:'In Drone Tuner, sing the root, then the 5th, then the 3rd. Hold each until the beating disappears.'},
+ {t:'Pick the right key',b:'A song that sits in the wrong key forces you to push at the top or growl at the bottom for the whole song. Professionals transpose constantly — choosing a key that centers a song\'s range in your comfortable zone is smart, not cheating.',tip:'Try Song Key Fit with the song you\'re learning now.'},
+ {t:'Record yourself',b:'You hear your own voice through bone conduction, which makes it sound darker and fuller than it does to listeners. Recordings are the closest thing to an outside ear — uncomfortable at first, invaluable over time.',tip:'Record one exercise today with the piano included and listen for pitch on the top notes.'},
+ {t:'Consistency beats intensity',b:'Fifteen focused minutes every day builds coordination far faster than a two-hour session once a week. Motor learning needs repetition and sleep in between.',tip:'Use Quick session length on busy days — keeping the streak alive matters more than the length.'},
+ {t:'Listen to your voice\'s feedback',b:'Hoarseness, a sudden loss of top notes, pain, or a voice that tires quickly are signals to rest. Persistent hoarseness lasting more than two weeks is worth an ENT or speech-language pathologist visit.',tip:'Your daily check-in turns on Gentle mode automatically when you report Hoarse or Tired.'}
+];
+
+const INTS=[[1,'m2','Minor 2nd','Jaws theme'],[2,'M2','Major 2nd','Happy Birthday'],[3,'m3','Minor 3rd','Greensleeves'],[4,'M3','Major 3rd','When the Saints Go Marching In'],[5,'P4','Perfect 4th','Here Comes the Bride'],[6,'TT','Tritone','The Simpsons theme'],[7,'P5','Perfect 5th','Twinkle Twinkle Little Star'],[8,'m6','Minor 6th','The Entertainer'],[9,'M6','Major 6th','My Bonnie Lies Over the Ocean'],[10,'m7','Minor 7th','Somewhere (West Side Story)'],[11,'M7','Major 7th','Take On Me (chorus leap)'],[12,'P8','Octave','Somewhere Over the Rainbow']];
+const QSETS={easy:[2,4,5,7,12],med:[2,3,4,5,7,9,10,12],hard:[1,2,3,4,5,6,7,8,9,10,11,12]};
+const FEELS=[[1,'😣','Hoarse'],[2,'😕','Tired'],[3,'😐','Okay'],[4,'🙂','Good'],[5,'🤩','Great']];
+
+/* =====================================================================
+   3. ROUTINE BUILDING (session length + gentle mode)
+   ===================================================================== */
+function isGentle(){const f=dayLog().feel;return S.gentle==='on'||(S.gentle==='auto'&&f>0&&f<=2)}
+function todaysRoutine(){
+  const r=rng(dayNum()*7919);
+  let cats;
+  if(isGentle())cats=['breath','sovt','sovt','resonance','cooldown'];
+  else if(S.len==='quick')cats=['breath','sovt','vowels','cooldown'];
+  else if(S.len==='extended')cats=['breath','sovt','sovt','resonance','vowels','vowels','agility','agility','range','cooldown'];
+  else cats=ORDER;
+  const used=new Set();
+  return cats.map(c=>{
+    let pool=BUILTIN.filter(e=>e.cat===c&&!used.has(e.id));
+    if(isGentle()&&c==='resonance')pool=pool.filter(e=>e.id==='r4'||e.id==='r1');
+    const e=pool[Math.floor(r()*pool.length)];used.add(e.id);return e;
+  });
+}
+let ROUTINE=todaysRoutine();
+let doneToday=new Set(LS.get('done_'+todayKey(),[]));
+let tab='today', current=null, routineMode=false, lessonOffset=0, view='today';
+
+/* =====================================================================
+   4. AUDIO ENGINE — synthesized piano, pads, reverb
+   ===================================================================== */
+let ctx=null, master, comp, bus, reverb, wet;
+function ensureAudio(){
+  if(ctx){if(ctx.state==='suspended')ctx.resume();return ctx}
+  ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
+  comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=3;comp.connect(ctx.destination);
+  master=ctx.createGain();master.gain.value=S.vol/100;master.connect(comp);
+  reverb=ctx.createConvolver();reverb.buffer=makeImpulse(2.2);wet=ctx.createGain();wet.gain.value=.22;
+  master.connect(reverb);reverb.connect(wet);wet.connect(comp);
+  newBus();
+  const n=24,re=new Float32Array(n),im=new Float32Array(n);
+  const amps=[0,1,.62,.38,.26,.16,.12,.08,.06,.045,.03,.022,.016,.012,.009,.007,.005,.004,.003,.002,.0015,.001,.0008,.0005];
+  for(let i=1;i<n;i++)im[i]=amps[i]*(i%2?1:.85);
+  ctx._wave=ctx.createPeriodicWave(re,im);
+  const nb=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.05),ctx.sampleRate),d=nb.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);
+  ctx._noise=nb;
+  return ctx;
+}
+function makeImpulse(sec){
+  const len=Math.floor(ctx.sampleRate*sec),b=ctx.createBuffer(2,len,ctx.sampleRate);
+  for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)}
+  return b;
+}
+function newBus(){
+  if(bus){const old=bus;try{old.gain.cancelScheduledValues(ctx.currentTime);old.gain.setTargetAtTime(0,ctx.currentTime,.03)}catch(e){}setTimeout(()=>old.disconnect(),400)}
+  bus=ctx.createGain();bus.gain.value=1;bus.connect(master);
+}
+function pianoNote(midi,t,dur,vel=.55,dest=bus){
+  const f=mtof(midi);
+  const v=vel*clamp(1.25-(midi-60)*.012,.7,1.5);
+  const out=ctx.createGain(),lp=ctx.createBiquadFilter();
+  lp.type='lowpass';lp.Q.value=.6;
+  lp.frequency.setValueAtTime(Math.min(f*9,14000),t);lp.frequency.setTargetAtTime(Math.max(f*2.2,700),t+.01,.35);
+  const sustainT=clamp(2.8-(midi-40)*.035,.7,3);
+  out.gain.setValueAtTime(0,t);
+  out.gain.linearRampToValueAtTime(v,t+.004);
+  out.gain.setTargetAtTime(v*.45,t+.004,.09);
+  out.gain.setTargetAtTime(0.0001,t+.25,sustainT);
+  const rel=t+Math.max(dur,.08);
+  out.gain.setTargetAtTime(0,rel,.07);
+  const stopAt=rel+.6;
+  [-1.8,1.8].forEach(c=>{const o=ctx.createOscillator();o.setPeriodicWave(ctx._wave);o.frequency.value=f;o.detune.value=c;o.connect(lp);o.start(t);o.stop(stopAt)});
+  const ns=ctx.createBufferSource();ns.buffer=ctx._noise;const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=Math.min(f*4,6000);bp.Q.value=1.2;
+  const ng=ctx.createGain();ng.gain.value=v*.35;ns.connect(bp);bp.connect(ng);ng.connect(out);ns.start(t);
+  lp.connect(out);out.connect(dest);
+}
+const hit=(m,dur=.9,vel=.55)=>{ensureAudio();pianoNote(m,ctx.currentTime+.02,dur,vel,master)};
+function chime(ok){ensureAudio();const t=ctx.currentTime+.01;(ok?[84,88,91]:[67,63]).forEach((m,i)=>pianoNote(m,t+i*.07,.2,.22,master))}
+
+/* =====================================================================
+   5. EXERCISE PLANNING
+   ===================================================================== */
+function zoneBounds(ex){
+  const lo=S.lo,hi=S.hi,span=hi-lo;
+  if(isGentle())return span>=12?[lo+3,hi-4]:[lo+1,hi-1];
+  switch(ex.zone){
+    case 'full':return[lo,hi];
+    case 'low':return[lo,lo+Math.max(7,Math.round(span*.62))];
+    case 'high':return[lo+Math.min(Math.round(span*.4),Math.max(0,span-12)),hi];
+    default:return span>=10?[lo+2,hi-2]:[lo,hi];
+  }
+}
+function planRoots(ex){
+  const [zlo,zhi]=zoneBounds(ex);
+  const pmin=Math.min(...ex.pattern),pmax=Math.max(...ex.pattern);
+  let a=zlo-pmin,b=zhi-pmax;
+  if(b<a){const mid=Math.round((zlo+zhi)/2-(pmin+pmax)/2);a=b=mid}
+  const step=ex.step||S.step;
+  let up=[];for(let r=a;r<=b;r+=step)up.push(r);
+  if(up[up.length-1]!==b&&b>a)up.push(b);
+  if(ex.dir==='down')return up.slice().reverse();
+  if(S.dir==='updown'&&up.length>1)return up.concat(up.slice(0,-1).reverse());
+  return up;
+}
+const beatLen=ex=>ex.beat/S.tempo;
+function repDuration(ex){const bl=beatLen(ex),cue=S.cue?Math.max(.9,bl*2):0;return cue+ex.pattern.length*bl+Math.max(.9,bl*2.2)}
+function exDuration(ex){
+  if(ex.type==='breath')return ex.phases.reduce((a,p)=>a+p[1],0)*ex.cycles+1;
+  return planRoots(ex).length*repDuration(ex);
+}
+const sylText=ex=>ex.syls?ex.syls.join('-'):ex.syl;
+
+/* =====================================================================
+   6. PLAYER
+   ===================================================================== */
+let playing=false,timer=null,reps=[],repIdx=0,nextT=0,timeline=[],sungHist=[],breathTimer=null,wakeLock=null,loopKey=false;
+let accHit=0,accTot=0;
+
+function loadExercise(ex,opts={}){
+  stopPlayback(true);
+  current=ex;
+  document.querySelectorAll('.excard').forEach(c=>c.classList.toggle('active',c.dataset.id===ex.id));
+  const cat=CATS[ex.cat];
+  $('pCat').innerHTML=`<span class="cat" style="background:${cat.col}">${cat.label}</span><span class="muted" style="font-size:13px">${ex.icon}</span>`;
+  $('pName').textContent=ex.name;
+  $('pHow').innerHTML=ex.how.map(h=>`<li>${esc(h)}</li>`).join('');
+  const isB=ex.type==='breath';
+  $('noteStage').classList.toggle('hidden',isB);
+  $('breathStage').classList.toggle('on',isB);
+  accHit=accTot=0;$('rAcc').textContent='–';
+  if(isB){
+    $('pPlan').textContent=`${ex.cycles} cycles · ${fmtTime(exDuration(ex))}`;
+    $('bPhase').textContent='Ready';$('bCount').textContent='–';$('bCycle').textContent='';
+  }else{
+    reps=planRoots(ex);
+    const all=reps.flatMap(r=>ex.pattern.map(p=>r+p));
+    $('pPlan').textContent=`${reps.length} keys · notes ${nn(Math.min(...all))}–${nn(Math.max(...all))} · ${fmtTime(exDuration(ex))} · sing “${sylText(ex)}”`;
+    $('rKey').textContent=nn(reps[0]);
+    $('nbNote').textContent=nnShort(reps[0]+ex.pattern[0]);$('nbSyl').textContent=ex.syls?ex.syls[0]:ex.syl;
+    buildPiano(all);
+  }
+  repIdx=0;
+  if(opts.autoplay)startPlayback();
+  if(window.innerWidth<900&&!opts.noScroll)$('player').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function startPlayback(){
+  if(!current)return;
+  ensureAudio();
+  playing=true;$('playBtn').textContent='⏸';
+  requestWake();
+  const tried=new Set(LS.get('tried',[]));tried.add(current.id);LS.set('tried',[...tried]);
+  if(current.type==='breath'){runBreath();return}
+  nextT=ctx.currentTime+.15;
+  scheduleRep();
+}
+function scheduleRep(){
+  if(!playing)return;
+  if(repIdx>=reps.length){timer=setTimeout(()=>finishExercise(),Math.max(0,(nextT-ctx.currentTime)*1000));return}
+  const ex=current,root=reps[repIdx],bl=beatLen(ex);
+  let t=nextT;
+  if(S.cue){
+    const cl=Math.max(.9,bl*2);
+    [root-12,root,root+4,root+7].filter(m=>m>=21).forEach((m,i)=>pianoNote(m,t+i*.012,cl*.8,.32));
+    timeline.push({start:t,end:t+cl*.8,midi:null,cue:true,rep:repIdx});
+    t+=cl;
+  }
+  ex.pattern.forEach((p,i)=>{
+    const m=root+p,len=ex.stacc?bl*.5:(ex.legato?bl*.98:bl*.9);
+    pianoNote(m,t,len,.5);
+    if(ex.legato&&bl>.6)pianoNote(m-12,t,len,.18);
+    timeline.push({start:t,end:t+bl,midi:m,syl:ex.syls?ex.syls[i%ex.syls.length]:ex.syl,rep:repIdx});
+    t+=bl;
+  });
+  nextT=t+Math.max(.9,bl*2.2);
+  if(!loopKey)repIdx++;
+  timer=setTimeout(scheduleRep,Math.max(0,(nextT-ctx.currentTime-.35)*1000));
+}
+function stopPlayback(reset){
+  playing=false;clearTimeout(timer);clearInterval(breathTimer);
+  if(ctx)newBus();
+  timeline=[];$('playBtn').textContent='▶';
+  lightKeys(null);releaseWake();
+  if(reset)repIdx=0;
+}
+function currentRep(){const now=ctx?ctx.currentTime:0;const ev=timeline.filter(e=>e.start<=now).pop();return ev?ev.rep:Math.max(0,repIdx-1)}
+function pausePlayback(){const r=currentRep();stopPlayback(false);repIdx=r}
+function finishExercise(){
+  playing=false;$('playBtn').textContent='▶';releaseWake();lightKeys(null);
+  markDone(current.id);
+  const h=new Date().getHours();if(h<8)award('early');if(h>=22)award('night');
+  if(accTot>30){
+    const a=Math.round(accHit/accTot*100);const hist=LS.get('acc',[]);hist.push(a);LS.set('acc',hist.slice(-60));
+    if(a>=80)award('acc80');if(a>=95)award('acc95');
+    toast(`Nice! ${current.name} — ${a}% on pitch`);
+  }else toast(`✔ ${current.name} complete`);
+  bubbleBurst();checkBadges();
+  if(routineMode&&S.auto){
+    const i=ROUTINE.findIndex(e=>e.id===current.id);
+    if(i>-1&&i<ROUTINE.length-1)setTimeout(()=>loadExercise(ROUTINE[i+1],{autoplay:true,noScroll:true}),1600);
+    else{routineMode=false;setTimeout(()=>{toast('🎉 Routine complete! See you tomorrow.');bubbleBurst(60)},1800)}
+  }
+}
+function runBreath(){
+  const ex=current;let cycle=0,ph=0,left=ex.phases[0][1];
+  const ball=$('bball');
+  const apply=()=>{
+    const [name,secs]=ex.phases[ph];
+    $('bPhase').textContent=name;$('bCount').textContent=left;$('bCycle').textContent=`Cycle ${cycle+1} of ${ex.cycles}`;
+    const lower=name.toLowerCase();
+    const target=/inhale/.test(lower)?1:/(hold|suspend)/.test(lower)?null:/(rest|recover)/.test(lower)?.6:.55;
+    if(left===secs&&target!==null){ball.style.transition=`transform ${secs}s ease-in-out`;ball.style.transform=`scale(${target})`}
+    if(left===secs&&ctx)pianoNote(/inhale/.test(lower)?72:/(hold|suspend)/.test(lower)?79:67,ctx.currentTime+.01,.25,.18);
+  };
+  ball.style.transition='transform .4s';ball.style.transform='scale(.55)';
+  apply();
+  breathTimer=setInterval(()=>{
+    if(!playing){clearInterval(breathTimer);return}
+    left--;
+    if(left<=0){
+      ph++;
+      if(ph>=ex.phases.length){ph=0;cycle++;if(cycle>=ex.cycles){clearInterval(breathTimer);ball.style.transform='scale(.55)';$('bPhase').textContent='Done';$('bCount').textContent='✔';finishExercise();return}}
+      left=ex.phases[ph][1];
+    }
+    apply();
+  },1000);
+}
+
+/* =====================================================================
+   7. KEYBOARDS
+   ===================================================================== */
+function buildKeys(container,lo,hi,opt={}){
+  let start=lo;while(isBlack(start))start--;
+  let end=hi;while(isBlack(end))end++;
+  container.innerHTML='';const map={};let wx=0;const W=42;
+  for(let m=start;m<=end;m++){
+    const el=document.createElement('div');
+    const inr=m>=S.lo&&m<=S.hi;
+    if(isBlack(m)){el.className='bk'+(inr?'':' out');el.style.left=(wx-15)+'px'}
+    else{el.className='wk'+(inr?' inr':' out');wx+=W}
+    if(opt.decorate)opt.decorate(el,m);
+    else if(!isBlack(m)&&(pc(m)===0||m===start))el.textContent=nn(m);
+    el.dataset.m=m;el.title=nn(m);
+    el.addEventListener('pointerdown',e=>{e.preventDefault();hit(m,.6);flash(el);if(opt.onPress)opt.onPress(m)});
+    container.appendChild(el);map[m]=el;
+  }
+  return map;
+}
+let keyEls={};
+function buildPiano(focus){
+  const lo=Math.min(S.lo,...(focus||[S.lo]))-4,hi=Math.max(S.hi,...(focus||[S.hi]))+4;
+  keyEls=buildKeys($('piano'),lo,hi);
+  requestAnimationFrame(()=>{const k=keyEls[Math.round((S.lo+S.hi)/2)];if(k){const w=$('pianowrap');w.scrollLeft=k.offsetLeft-w.clientWidth/2}});
+}
+function flash(el){el.classList.add('lit');setTimeout(()=>el.classList.remove('lit'),250)}
+let litKey=null,sungKey=null;
+function lightKeys(m){
+  if(litKey!==null&&keyEls[litKey])keyEls[litKey].classList.remove('lit');
+  litKey=m;
+  if(m!==null&&keyEls[m]){keyEls[m].classList.add('lit');const w=$('pianowrap'),k=keyEls[m];
+    if(k.offsetLeft<w.scrollLeft+30||k.offsetLeft>w.scrollLeft+w.clientWidth-60)w.scrollTo({left:k.offsetLeft-w.clientWidth/2,behavior:'smooth'})}
+}
+function markSung(m){
+  if(sungKey===m)return;
+  if(sungKey!==null&&keyEls[sungKey])keyEls[sungKey].classList.remove('sung');
+  sungKey=m;if(m!==null&&keyEls[m])keyEls[m].classList.add('sung');
+}
+
+/* =====================================================================
+   8. MICROPHONE & PITCH DETECTION (autocorrelation)
+   ===================================================================== */
+let micOn=false,micStream=null,micSrc=null,analyser=null,abuf=null,curPitch=null;
+async function enableMic(){
+  if(micOn)return true;
+  try{
+    ensureAudio();
+    micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false}});
+    micSrc=ctx.createMediaStreamSource(micStream);
+    analyser=ctx.createAnalyser();analyser.fftSize=2048;micSrc.connect(analyser);
+    abuf=new Float32Array(analyser.fftSize);micOn=true;
+  }catch(e){micOn=false;toast('Microphone unavailable — it needs permission and an HTTPS address.')}
+  updMicUI();return micOn;
+}
+function disableMic(){if(rec&&rec.state==='recording')rec.stop();if(micStream)micStream.getTracks().forEach(t=>t.stop());micStream=null;micSrc=null;analyser=null;micOn=false;curPitch=null;updMicUI()}
+function updMicUI(){
+  $('micBtn').classList.toggle('on',micOn);$('micBtn').textContent='🎙 Pitch tracking: '+(micOn?'on':'off');
+  $('micPill').classList.toggle('off',!micOn);$('micPillLbl').textContent=micOn?'Mic on':'Mic off';
+}
+function detectPitch(){
+  if(!analyser)return null;
+  analyser.getFloatTimeDomainData(abuf);
+  const N=abuf.length;let e0=0;for(let i=0;i<N;i++)e0+=abuf[i]*abuf[i];
+  const rms=Math.sqrt(e0/N);if(rms<.012)return null;e0/=N;
+  const sr=ctx.sampleRate,minLag=Math.floor(sr/1100),maxLag=Math.min(Math.floor(sr/65),(N>>1));
+  const c=new Float32Array(maxLag+2);
+  for(let lag=minLag-1;lag<=maxLag+1;lag++){let s=0;for(let i=0;i<N-lag;i++)s+=abuf[i]*abuf[i+lag];c[lag]=s/(N-lag)}
+  let best=-1,bestLag=-1;
+  for(let lag=minLag;lag<=maxLag;lag++){if(c[lag]>c[lag-1]&&c[lag]>=c[lag+1]&&c[lag]>best){best=c[lag];bestLag=lag}}
+  if(bestLag<0||best/e0<.55)return null;
+  for(let lag=minLag;lag<bestLag;lag++){if(c[lag]>c[lag-1]&&c[lag]>=c[lag+1]&&c[lag]>best*.88){bestLag=lag;break}}
+  const x1=c[bestLag-1],x2=c[bestLag],x3=c[bestLag+1],a=(x1+x3-2*x2)/2,b=(x3-x1)/2;
+  return sr/(a?bestLag-b/(2*a):bestLag);
+}
+
+/* note accuracy statistics {midi:[hit,tot,centsSum,centsN]} */
+const NSTATS=LS.get('nstats',{});let statsDirty=false;
+setInterval(()=>{if(statsDirty){LS.set('nstats',NSTATS);statsDirty=false}},5000);
+function recordStat(target,sung){
+  const d=sung-target;const s=NSTATS[target]||(NSTATS[target]=[0,0,0,0]);
+  s[1]++;if(Math.abs(d)<.5)s[0]++;if(Math.abs(d)<1.5){s[2]+=d*100;s[3]++}statsDirty=true;
+}
+
+/* =====================================================================
+   9. MAIN RENDER LOOP
+   ===================================================================== */
+const cv=$('river'),cx=cv.getContext('2d');
+let lastTarget=null,lastFrame=performance.now();
+function frame(){
+  requestAnimationFrame(frame);
+  const pnow=performance.now(),dt=Math.min(.1,(pnow-lastFrame)/1000);lastFrame=pnow;
+  const now=ctx?ctx.currentTime:0;
+  curPitch=null;
+  if(micOn&&analyser){const f=detectPitch();if(f)curPitch=ftom(f)}
+  // practice-time accounting
+  if(playing||pop.active||mpt.state==='run'||rx.active||drone.on||(rec&&rec.state==='recording')||quiz.active){dayLog().sec+=dt;logDirty=true}
+  if(drone.on)droneSec+=dt;
+  playerTick(now);
+  popTick(dt);mptTick(dt);rxTick(dt);droneTick();
+}
+function playerTick(now){
+  let ev=null;
+  if(playing&&timeline.length){for(let i=timeline.length-1;i>=0;i--){const e=timeline[i];if(e.start<=now&&now<e.end){ev=e;break}}
+    while(timeline.length&&timeline[0].end<now-10)timeline.shift()}
+  const target=ev&&ev.midi!=null?ev.midi:null;
+  if(ev&&target!==lastTarget){
+    if(target!==null){$('nbNote').innerHTML=esc(nnShort(target))+'<sub style="font-size:22px">'+(Math.floor(target/12)-1)+'</sub>';$('nbSyl').textContent=ev.syl;const nb=$('nb');nb.classList.remove('pulse');void nb.offsetWidth;nb.classList.add('pulse')}
+    $('rKey').textContent=nn(reps[ev.rep]!=null?reps[ev.rep]:reps[0]);
+    lightKeys(target);lastTarget=target;
+  }else if(!ev&&lastTarget!==null){lightKeys(null);lastTarget=null}
+  const sung=curPitch;
+  if(sung!==null&&playing)sungHist.push({t:now,m:sung});
+  while(sungHist.length&&sungHist[0].t<now-9)sungHist.shift();
+  if(view!=='today')return;
+  const nd=$('needle');
+  if(sung!==null){
+    $('rSung').textContent=nn(Math.round(sung));
+    const ref=target!==null?target:Math.round(sung);
+    const cents=Math.round((sung-ref)*100);
+    nd.style.left=(50+clamp(cents,-100,100)/2)+'%';nd.textContent=(cents>0?'+':'')+clamp(cents,-999,999);
+    nd.classList.remove('off');nd.classList.toggle('ok',Math.abs(cents)<=25);
+    $('rCents').textContent=(cents>0?'+':'')+cents;
+    markSung(Math.round(sung));
+    if(target!==null){accTot++;const h=Math.abs(sung-target)<.5;if(h)accHit++;recordStat(target,sung);$('nb').classList.toggle('hit',h);$('rAcc').textContent=Math.round(accHit/accTot*100)+'%'}
+  }else{nd.classList.add('off');markSung(null);$('nb').classList.remove('hit')}
+  drawRiver(now);
+}
+function drawRiver(now){
+  const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
+  if(!W)return;
+  if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+  let lo=S.lo-3,hi=S.hi+3;
+  if(current&&current.pattern&&reps.length){const all=reps.flatMap(r=>current.pattern.map(p=>r+p));lo=Math.min(lo,Math.min(...all)-2);hi=Math.max(hi,Math.max(...all)+2)}
+  const yOf=m=>H-8-(m-lo)/(hi-lo)*(H-16);
+  const past=5.5,fut=3.5,xOf=t=>(t-(now-past))/(past+fut)*W;
+  const ff=getComputedStyle(document.body).fontFamily;
+  for(let m=Math.ceil(lo);m<=hi;m++){
+    const y=yOf(m);cx.strokeStyle=pc(m)===0?'rgba(255,255,255,.35)':isBlack(m)?'rgba(255,255,255,.05)':'rgba(255,255,255,.11)';
+    cx.lineWidth=1;cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);cx.stroke();
+    if(pc(m)===0){cx.fillStyle='rgba(255,255,255,.7)';cx.font='600 10px '+ff;cx.fillText(nn(m),4,y-3)}
+  }
+  cx.fillStyle='rgba(139,227,58,.08)';cx.fillRect(0,yOf(S.hi+.5),W,yOf(S.lo-.5)-yOf(S.hi+.5));
+  const nx=xOf(now);
+  const g=cx.createLinearGradient(nx-30,0,nx+2,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(255,255,255,.25)');
+  cx.fillStyle=g;cx.fillRect(nx-30,0,32,H);cx.fillStyle='rgba(255,255,255,.8)';cx.fillRect(nx,0,2,H);
+  const bh=Math.max(8,(H-16)/(hi-lo)*.85);
+  timeline.forEach(e=>{
+    if(e.midi==null)return;
+    const x1=xOf(e.start),x2=xOf(e.end)-2;if(x2<0||x1>W)return;
+    const y=yOf(e.midi)-bh/2,active=e.start<=now&&now<e.end;
+    const gr=cx.createLinearGradient(0,y,0,y+bh);
+    gr.addColorStop(0,active?'#e6fbff':'#bdefff');gr.addColorStop(.5,active?'#5fd0ff':'#29a9e6');gr.addColorStop(1,active?'#9fe8ff':'#1a86c6');
+    cx.fillStyle=gr;roundRect(cx,x1,y,Math.max(4,x2-x1),bh,bh/2);cx.fill();
+    cx.fillStyle='rgba(255,255,255,.6)';roundRect(cx,x1+3,y+1.5,Math.max(2,x2-x1-6),bh*.32,bh/4);cx.fill();
+  });
+  cx.lineWidth=3;cx.lineCap='round';cx.lineJoin='round';
+  for(let i=1;i<sungHist.length;i++){
+    const a=sungHist[i-1],b=sungHist[i];if(b.t-a.t>.15||Math.abs(b.m-a.m)>2)continue;
+    const tgt=timeline.find(e=>e.midi!=null&&e.start<=b.t&&b.t<e.end);
+    cx.strokeStyle=tgt?(Math.abs(b.m-tgt.midi)<.5?'#9dff4d':'#ffcf3a'):'rgba(255,255,255,.75)';
+    cx.beginPath();cx.moveTo(xOf(a.t),yOf(a.m));cx.lineTo(xOf(b.t),yOf(b.m));cx.stroke();
+  }
+  if(!micOn){cx.fillStyle='rgba(255,255,255,.6)';cx.font='600 12px '+ff;cx.textAlign='right';cx.fillText('Turn on pitch tracking to see your voice here',W-10,16);cx.textAlign='left'}
+}
+function roundRect(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+
+/* =====================================================================
+   10. TRAIN · BUBBLE POP
+   ===================================================================== */
+const pop={active:false,round:0,total:10,score:0,combo:0,target:null,prev:null,hold:0,t0:0,locked:false,hits:0};
+const POP_HOLD=.8,POP_TIMEOUT=10;
+$('popBest').textContent='best '+LS.get('popBest',0);
+async function popStart(){
+  if(!(await enableMic()))return;
+  Object.assign(pop,{active:true,round:0,score:0,combo:0,prev:null,hits:0});
+  $('popStart').textContent='↺ Restart';popNext();
+}
+function popNext(){
+  if(pop.round>=pop.total){popEnd();return}
+  pop.round++;pop.hold=0;pop.locked=false;
+  const lv=+$('popLevel').value,lo=S.lo+1,hi=S.hi-1;
+  let t;
+  if(pop.prev===null||lv===3)t=lo+Math.floor(Math.random()*(hi-lo+1));
+  else{const maxI=lv===1?4:9;do{t=pop.prev+(Math.floor(Math.random()*(maxI*2+1))-maxI)}while(t<lo||t>hi||t===pop.prev)}
+  pop.target=t;pop.prev=t;pop.t0=performance.now();
+  const b=$('popBubble');b.classList.remove('pop','miss');
+  $('popNote').textContent=$('popEar').checked?'?':nnShort(t);$('popSub').textContent=$('popEar').checked?'listen…':nn(t);
+  $('popRound').textContent=pop.round+'/'+pop.total;$('popHint').textContent='';
+  hit(t,1.2,.6);
+}
+function popTick(dt){
+  if(!pop.active||pop.locked||pop.target===null)return;
+  const el=(performance.now()-pop.t0)/1000;
+  $('popTime').textContent=Math.max(0,POP_TIMEOUT-el).toFixed(1);
+  if(curPitch!==null){
+    const d=curPitch-pop.target;
+    if(Math.abs(d)<.3){pop.hold+=dt;$('popHint').textContent='✨ hold it…';recordStat(pop.target,curPitch)}
+    else{pop.hold=Math.max(0,pop.hold-dt*1.5);$('popHint').textContent=Math.abs(d)>=11.5&&Math.abs(Math.round(d/12)*12-d)<.4?(d>0?'⬇ right note, one octave down':'⬆ right note, one octave up'):(d>0?'⬇ go lower':'⬆ go higher');recordStat(pop.target,curPitch)}
+  }else pop.hold=Math.max(0,pop.hold-dt);
+  $('popArc').style.strokeDashoffset=640.9*(1-clamp(pop.hold/POP_HOLD,0,1));
+  if(pop.hold>=POP_HOLD){
+    pop.locked=true;pop.combo++;pop.hits++;
+    const pts=100+pop.combo*20+Math.max(0,Math.round(60-el*8));pop.score+=pts;
+    $('popScore').textContent=pop.score;$('popCombo').textContent='×'+pop.combo;
+    $('popHint').textContent='+'+pts+' 🎉';$('popNote').textContent=nnShort(pop.target);
+    $('popBubble').classList.add('pop');chime(true);bubbleBurst(10);
+    setTimeout(popNext,950);
+  }else if(el>POP_TIMEOUT){
+    pop.locked=true;pop.combo=0;$('popCombo').textContent='×0';
+    $('popHint').textContent='Missed — it was '+nn(pop.target);$('popNote').textContent=nnShort(pop.target);
+    $('popBubble').classList.add('miss');chime(false);setTimeout(popNext,1500);
+  }
+}
+function popEnd(){
+  pop.active=false;pop.target=null;$('popStart').textContent='▶ Start';$('popTime').textContent='–';
+  const best=LS.get('popBest',0);if(pop.score>best){LS.set('popBest',pop.score);$('popBest').textContent='best '+pop.score}
+  $('popHint').textContent=`Done! ${pop.hits}/${pop.total} popped · ${pop.score} pts`;
+  $('popNote').textContent='★';$('popSub').textContent='game over';$('popBubble').classList.remove('pop','miss');
+  if(pop.hits===pop.total)award('pop10');if($('popEar').checked&&pop.hits>=8)award('popear');
+  checkBadges();bubbleBurst(30);
+}
+$('popStart').onclick=popStart;
+$('popReplay').onclick=()=>{if(pop.target!==null)hit(pop.target,1.2,.6)};
+$('popSkip').onclick=()=>{if(pop.active&&!pop.locked){pop.locked=true;pop.combo=0;$('popCombo').textContent='×0';popNext()}};
+
+/* =====================================================================
+   11. TRAIN · INTERVAL QUIZ
+   ===================================================================== */
+const quiz={active:false,q:0,total:10,score:0,streak:0,root:0,semi:0,dir:'up',answered:false};
+$('quizBest').textContent='best '+LS.get('quizBest',0)+'/10';
+function quizRender(){
+  const set=QSETS[$('quizLevel').value];
+  $('quizGrid').innerHTML=set.map(s=>{const i=INTS[s-1];return `<button class="qbtn" data-s="${s}">${i[1]}<small>${i[2]}</small></button>`}).join('');
+  $('quizGrid').querySelectorAll('.qbtn').forEach(b=>b.onclick=()=>quizAnswer(+b.dataset.s,b));
+}
+function quizStart(){quizRender();Object.assign(quiz,{active:true,q:0,score:0,streak:0});$('quizScore').textContent=0;$('quizStreak').textContent=0;quizNext()}
+function quizNext(){
+  if(!quiz.active)return;
+  if(quiz.q>=quiz.total){quizEnd();return}
+  quiz.q++;quiz.answered=false;
+  const set=QSETS[$('quizLevel').value];quiz.semi=set[Math.floor(Math.random()*set.length)];
+  let d=$('quizDir').value;if(d==='mix')d=['up','down','harm'][Math.floor(Math.random()*3)];quiz.dir=d;
+  const lo=S.lo,hi=S.hi-quiz.semi;quiz.root=lo+Math.floor(Math.random()*Math.max(1,hi-lo+1));
+  $('quizQ').textContent=quiz.q+'/'+quiz.total;$('quizMsg').textContent={up:'Ascending — what interval?',down:'Descending — what interval?',harm:'Together — what interval?'}[d];
+  quizRender();quizPlay();
+}
+function quizPlay(){
+  ensureAudio();const t=ctx.currentTime+.05,a=quiz.root,b=quiz.root+quiz.semi;
+  if(quiz.dir==='harm'){pianoNote(a,t,1.4,.45,master);pianoNote(b,t,1.4,.45,master)}
+  else{const [x,y]=quiz.dir==='up'?[a,b]:[b,a];pianoNote(x,t,.75,.5,master);pianoNote(y,t+.8,1,.5,master)}
+}
+function quizAnswer(s,btn){
+  if(!quiz.active||quiz.answered)return;quiz.answered=true;
+  const ok=s===quiz.semi,info=INTS[quiz.semi-1];
+  $('quizGrid').querySelectorAll('.qbtn').forEach(b=>{b.disabled=true;if(+b.dataset.s===quiz.semi)b.classList.add('right')});
+  if(ok){quiz.score++;quiz.streak++;chime(true)}else{btn.classList.add('wrong');quiz.streak=0;chime(false)}
+  $('quizScore').textContent=quiz.score;$('quizStreak').textContent=quiz.streak;
+  $('quizMsg').textContent=(ok?'✔ Correct! ':'✘ It was a ')+info[2]+(quiz.dir!=='down'?` — think “${info[3]}”`:'');
+  setTimeout(quizNext,ok?1300:2400);
+}
+function quizEnd(){
+  quiz.active=false;
+  const best=LS.get('quizBest',0);if(quiz.score>best){LS.set('quizBest',quiz.score);$('quizBest').textContent='best '+quiz.score+'/10'}
+  $('quizMsg').textContent=`Finished: ${quiz.score}/10`;if(quiz.score===10){award('quiz10');if($('quizLevel').value==='hard')award('quizhard');bubbleBurst(40)}
+  checkBadges();
+}
+$('quizStart').onclick=quizStart;$('quizReplay').onclick=()=>{if(quiz.active)quizPlay()};
+$('quizNext').onclick=()=>{if(quiz.active){quiz.answered=true;quizNext()}};
+$('quizLevel').onchange=quizRender;
+
+/* =====================================================================
+   12. TRAIN · SUSTAIN CHALLENGE (max phonation time)
+   ===================================================================== */
+const mpt={state:'idle',ref:null,t:0,stable:0,frames:0,lost:0,warm:[]};
+function mptRenderBars(){
+  const h=LS.get('mptHist',[]),best=Math.max(1,...h);
+  $('mptBars').innerHTML=h.length?h.map(v=>`<div class="${v===Math.max(...h)?'best':''}" style="height:${Math.max(4,v/best*100)}%"><span>${v.toFixed(0)}</span></div>`).join(''):'<span class="muted small" style="margin:auto">No attempts yet</span>';
+  const b=LS.get('mptBest',0);$('mptBest').textContent=b?'best '+b.toFixed(1)+'s':'';
+}
+async function mptArm(){if(!(await enableMic()))return;Object.assign(mpt,{state:'arm',ref:null,t:0,stable:0,frames:0,lost:0,warm:[]});$('mptState').textContent='sing!';$('mptTime').textContent='0.0s'}
+function mptTick(dt){
+  if(mpt.state==='idle')return;
+  const p=curPitch;
+  if(mpt.state==='arm'){
+    if(p!==null){mpt.warm.push(p);if(mpt.warm.length>=12){const s=mpt.warm.slice(-12).sort((a,b)=>a-b);mpt.ref=s[6];mpt.state='run';$('mptState').textContent='holding';$('mptNote').textContent=nn(Math.round(mpt.ref))}}
+    else mpt.warm=[];
+    return;
+  }
+  // run
+  if(p===null||Math.abs(p-mpt.ref)>1){mpt.lost+=dt;if(mpt.lost>.5){mptEnd();return}}
+  else{mpt.lost=0;mpt.frames++;if(Math.abs(p-mpt.ref)<.25)mpt.stable++}
+  mpt.t+=dt;$('mptTime').textContent=mpt.t.toFixed(1)+'s';
+  $('mptStab').textContent=mpt.frames?Math.round(mpt.stable/mpt.frames*100)+'%':'–';
+}
+function mptEnd(){
+  if(mpt.state==='idle')return;
+  const t=Math.max(0,mpt.t-mpt.lost);mpt.state='idle';$('mptState').textContent='done';
+  if(t<1){$('mptState').textContent='too short';return}
+  $('mptTime').textContent=t.toFixed(1)+'s';
+  const h=LS.get('mptHist',[]);h.push(+t.toFixed(1));LS.set('mptHist',h.slice(-12));
+  if(t>LS.get('mptBest',0)){LS.set('mptBest',+t.toFixed(1));toast(`New sustain record: ${t.toFixed(1)} s!`)}
+  if(t>=20)award('mpt20');if(t>=30)award('mpt30');
+  mptRenderBars();checkBadges();
+}
+$('mptStart').onclick=mptArm;$('mptStop').onclick=()=>{if(mpt.state==='run')mptEnd();else{mpt.state='idle';$('mptState').textContent='idle'}};
+
+/* =====================================================================
+   13. TRAIN · RANGE EXPLORER
+   ===================================================================== */
+const rx={active:false,t:0,lo:null,hi:null,run:[],dur:20};
+const RXLO=28,RXHI=96,rxPct=m=>(clamp(m,RXLO,RXHI)-RXLO)/(RXHI-RXLO)*100;
+function rxDrawSet(){$('rxSet').style.left=rxPct(S.lo)+'%';$('rxSet').style.width=(rxPct(S.hi)-rxPct(S.lo))+'%'}
+async function rxStart(){
+  if(!(await enableMic()))return;
+  Object.assign(rx,{active:true,t:0,lo:null,hi:null,run:[]});
+  $('rxApply').classList.add('hidden');$('rxMsg').textContent='Slide slowly from your lowest note to your highest…';
+  $('rxYou').style.width='0';
+}
+function rxTick(dt){
+  if(!rx.active)return;
+  rx.t+=dt;$('rxClock').textContent=Math.max(0,Math.ceil(rx.dur-rx.t));
+  const p=curPitch;
+  if(p!==null){
+    $('rxCur').style.left=rxPct(p)+'%';
+    rx.run.push(p);if(rx.run.length>8)rx.run.shift();
+    if(rx.run.length===8&&Math.max(...rx.run)-Math.min(...rx.run)<.6){
+      const m=Math.round(rx.run.reduce((a,b)=>a+b,0)/8);
+      if(rx.lo===null||m<rx.lo)rx.lo=m;if(rx.hi===null||m>rx.hi)rx.hi=m;
+      $('rxLow').textContent=nn(rx.lo);$('rxHigh').textContent=nn(rx.hi);$('rxSpan').textContent=(rx.hi-rx.lo)+' st';
+      $('rxYou').style.left=rxPct(rx.lo)+'%';$('rxYou').style.width=Math.max(1,rxPct(rx.hi)-rxPct(rx.lo))+'%';
+    }
+  }else rx.run=[];
+  if(rx.t>=rx.dur)rxEnd();
+}
+function rxEnd(){
+  rx.active=false;$('rxClock').textContent='0';
+  if(rx.lo===null||rx.hi-rx.lo<7){$('rxMsg').textContent='Not enough range detected — try again with a slower, steadier slide.';return}
+  const cLo=rx.lo+2,cHi=rx.hi-2;
+  const mid=(cLo+cHi)/2;let bestV='custom',bd=99;
+  Object.entries(VOICES).forEach(([k,v])=>{if(!v.lo)return;const d=Math.abs((v.lo+v.hi)/2-mid);if(d<bd){bd=d;bestV=k}});
+  rx.sugg={lo:cLo,hi:cHi,voice:bestV};
+  $('rxMsg').innerHTML=`Full span ${nn(rx.lo)}–${nn(rx.hi)}. Suggested comfortable range: <b>${nn(cLo)}–${nn(cHi)}</b>. The closest voice type is <b>${VOICES[bestV].label}</b>. Treat that as a rough guess: voice type also depends on tone color and where your voice sits most comfortably.`;
+  $('rxApply').classList.remove('hidden');award('explorer');checkBadges();
+}
+$('rxStart').onclick=rxStart;
+$('rxApply').onclick=()=>{if(!rx.sugg)return;S.lo=rx.sugg.lo;S.hi=rx.sugg.hi;S.voice='custom';saveS();rxDrawSet();refreshAll();toast(`Range set: ${nn(S.lo)} – ${nn(S.hi)}`);$('rxApply').classList.add('hidden')};
+
+/* =====================================================================
+   14. TOOLS · DRONE
+   ===================================================================== */
+const drone={on:false,nodes:[],gain:null,note:null};let droneSec=LS.get('droneSec',0);
+function noteOptions(sel,val,lo=28,hi=96){sel.innerHTML='';for(let m=lo;m<=hi;m++){const o=document.createElement('option');o.value=m;o.textContent=nn(m);if(m===val)o.selected=true;sel.appendChild(o)}}
+function droneOffsets(){return{root:[0],fifth:[0,7],oct:[-12,0],maj:[0,4,7],min:[0,3,7]}[$('drMode').value]}
+function droneStart(){
+  ensureAudio();droneStop(true);
+  const m=+$('drNote').value;drone.note=m;
+  const g=ctx.createGain();g.gain.setValueAtTime(0,ctx.currentTime);g.gain.linearRampToValueAtTime(.32,ctx.currentTime+.8);g.connect(master);
+  const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.min(4000,mtof(m)*4);lp.connect(g);
+  droneOffsets().forEach((o,i)=>{
+    const f=mtof(m+o),amp=i?.45:.6;
+    [['sine',1,amp],['sawtooth',1,amp*.22],['triangle',2,amp*.18]].forEach(([type,mul,a],j)=>{
+      const os=ctx.createOscillator(),og=ctx.createGain();os.type=type;os.frequency.value=f*mul;os.detune.value=(j-1)*2;og.gain.value=a;
+      os.connect(og);og.connect(lp);os.start();drone.nodes.push(os);
+    });
+  });
+  drone.gain=g;drone.on=true;$('drToggle').textContent='⏹ Stop drone';$('drOrb').classList.add('live');
+  enableMic();
+}
+function droneStop(silent){
+  if(drone.gain){const g=drone.gain,ns=drone.nodes;g.gain.setTargetAtTime(0,ctx.currentTime,.2);setTimeout(()=>{ns.forEach(n=>{try{n.stop()}catch(e){}});g.disconnect()},900)}
+  drone.nodes=[];drone.gain=null;drone.on=false;$('drToggle').textContent='▶ Start drone';$('drOrb').classList.remove('live','ok');
+  LS.set('droneSec',droneSec);if(droneSec>=300)award('drone');
+}
+function droneTick(){
+  if(view!=='tools')return;
+  if(droneSec>=300&&!droneTick.done){droneTick.done=1;LS.set('droneSec',droneSec);award('drone')}
+  const p=curPitch;
+  if(p===null||!drone.on){$('drSung').textContent='–';$('drCents').textContent=drone.on?'sing!':'start drone';$('drOrb').classList.remove('ok');return}
+  const rel=p-drone.note,offs=droneOffsets().map(o=>pc(o));
+  let best=99;offs.forEach(o=>{let d=((rel-o)%12+18)%12-6;if(Math.abs(d)<Math.abs(best))best=d});
+  const c=Math.round(best*100);
+  $('drSung').textContent=nnShort(Math.round(p));$('drCents').textContent=(c>0?'+':'')+c+'¢';
+  $('drOrb').classList.toggle('ok',Math.abs(c)<=15);
+}
+$('drToggle').onclick=()=>drone.on?droneStop():droneStart();
+$('drUp').onclick=()=>{const s=$('drNote');s.value=Math.min(96,+s.value+1);if(drone.on)droneStart()};
+$('drDown').onclick=()=>{const s=$('drNote');s.value=Math.max(28,+s.value-1);if(drone.on)droneStart()};
+$('drNote').onchange=$('drMode').onchange=()=>{if(drone.on)droneStart()};
+
+/* =====================================================================
+   15. TOOLS · SONG KEY FIT
+   ===================================================================== */
+const KEYS=['C','C♯/D♭','D','E♭','E','F','F♯/G♭','G','A♭','A','B♭','B'];
+function kfInit(){
+  noteOptions($('kfLo'),LS.get('kfLo',S.lo-2));noteOptions($('kfHi'),LS.get('kfHi',S.hi+1));
+  $('kfKey').innerHTML='<option value="-1">Unknown</option>'+KEYS.map((k,i)=>`<option value="${i}">${k} major</option><option value="${i+12}">${k} minor</option>`).join('');
+  $('kfKey').value=LS.get('kfKey',-1);
+}
+let kfBest=0;
+function kfCalc(){
+  const lo=+$('kfLo').value,hi=+$('kfHi').value,key=+$('kfKey').value;
+  LS.set('kfLo',lo);LS.set('kfHi',hi);LS.set('kfKey',key);
+  if(hi<=lo){$('kfOut').textContent='The highest note must be above the lowest.';$('kfFits').innerHTML='';return}
+  const span=hi-lo,yours=S.hi-S.lo,center=(S.lo+S.hi)/2;
+  const fits=[];for(let s=-12;s<=12;s++)if(lo+s>=S.lo&&hi+s<=S.hi)fits.push(s);
+  const keyName=s=>key<0?'':' → '+KEYS[pc((key%12)+s)]+(key>=12?' minor':' major');
+  const sh=s=>(s>0?'+':'')+s;
+  if(fits.length){
+    fits.sort((a,b)=>Math.abs(lo+a+(span/2)-center)-Math.abs(lo+b+(span/2)-center));kfBest=fits[0];
+    $('kfOut').innerHTML=`The song spans <b>${span}</b> semitones and your range spans <b>${yours}</b>. <b>${fits.length}</b> transposition${fits.length>1?'s':''} fit. Best: <b>${sh(kfBest)} semitones${keyName(kfBest)}</b> (${nn(lo+kfBest)}–${nn(hi+kfBest)}).`;
+    $('kfFits').innerHTML=fits.slice().sort((a,b)=>a-b).map(s=>`<span class="fit ${s===kfBest?'best':''}">${sh(s)}${esc(keyName(s))}</span>`).join('');
+  }else{
+    kfBest=Math.round(center-(lo+hi)/2);
+    const over=span-yours;
+    $('kfOut').innerHTML=over>0?`The song spans <b>${span}</b> semitones, <b>${over}</b> more than your comfortable range, so no key fits it completely. Centering it (<b>${sh(kfBest)}${keyName(kfBest)}</b>) spreads the stretch evenly at the top and bottom. Range-building exercises will help close the gap.`
+      :`No transposition within an octave fits. Centering it needs <b>${sh(kfBest)}</b> semitones.`;
+    $('kfFits').innerHTML='';
+  }
+  const all=[S.lo,S.hi,lo+kfBest,hi+kfBest],mn=Math.min(...all)-3,mx=Math.max(...all)+3,pct=m=>(m-mn)/(mx-mn)*100;
+  $('kfYou').style.left=pct(S.lo)+'%';$('kfYou').style.width=(pct(S.hi)-pct(S.lo))+'%';
+  $('kfSong').style.left=pct(lo+kfBest)+'%';$('kfSong').style.width=(pct(hi+kfBest)-pct(lo+kfBest))+'%';
+}
+['kfLo','kfHi','kfKey'].forEach(id=>$(id).addEventListener('change',()=>{kfCalc();award('keyfit')}));
+$('kfPlayLo').onclick=()=>hit(+$('kfLo').value+kfBest,1.2);$('kfPlayHi').onclick=()=>hit(+$('kfHi').value+kfBest,1.2);
+
+/* =====================================================================
+   16. TOOLS · RECORDER
+   ===================================================================== */
+let rec=null,recChunks=[],recDest=null,recStart=0,takeN=0,recTimer=null;
+async function recToggle(){
+  if(rec&&rec.state==='recording'){rec.stop();return}
+  if(!window.MediaRecorder){toast('Recording isn\'t supported in this browser.');return}
+  if(!(await enableMic()))return;
+  recDest=ctx.createMediaStreamDestination();micSrc.connect(recDest);
+  const withPiano=$('recPiano').checked;if(withPiano)comp.connect(recDest);
+  recChunks=[];rec=new MediaRecorder(recDest.stream);
+  rec.ondataavailable=e=>{if(e.data.size)recChunks.push(e.data)};
+  rec.onstop=()=>{
+    clearInterval(recTimer);
+    try{micSrc&&micSrc.disconnect(recDest)}catch(e){}try{comp.disconnect(recDest)}catch(e){}
+    const type=rec.mimeType||'audio/webm',blob=new Blob(recChunks,{type}),url=URL.createObjectURL(blob);
+    const ext=/mp4/.test(type)?'m4a':/ogg/.test(type)?'ogg':'webm',dur=(performance.now()-recStart)/1000;
+    takeN++;const d=document.createElement('div');d.className='take';
+    d.innerHTML=`<b>Take ${takeN}</b><span class="muted small">${dur.toFixed(0)} s${withPiano?' · with piano':''}</span><audio controls src="${url}"></audio><a href="${url}" download="aerovoice-take-${takeN}.${ext}">⬇ save</a>`;
+    $('takes').prepend(d);$('recBtn').textContent='⏺ Record';$('recStatus').textContent='';award('recorder');checkBadges();
+  };
+  rec.start();recStart=performance.now();$('recBtn').textContent='⏹ Stop';
+  recTimer=setInterval(()=>{$('recStatus').innerHTML=`<span class="recdot"></span> recording ${((performance.now()-recStart)/1000).toFixed(0)} s`},250);
+}
+$('recBtn').onclick=recToggle;
+
+/* =====================================================================
+   17. TOOLS · EXERCISE BUILDER
+   ===================================================================== */
+const DEG=[0,2,4,5,7,9,11];
+function parsePattern(str){
+  const toks=str.trim().split(/[\s,\-–]+/).filter(Boolean);
+  if(!toks.length||toks.length>32)throw new Error('Use 1–32 notes.');
+  return toks.map(t=>{
+    const m=/^(_?)([b#♭♯]?)(\d{1,2})$/.exec(t);if(!m)throw new Error(`Can't read “${t}”.`);
+    const d=+m[3];if(d<1||d>15)throw new Error(`Degree ${d} is out of range (1–15).`);
+    let s=DEG[(d-1)%7]+12*Math.floor((d-1)/7);
+    if(m[2]==='b'||m[2]==='♭')s--;if(m[2]==='#'||m[2]==='♯')s++;
+    if(m[1])s-=12;return s;
+  });
+}
+function cbBuild(){
+  const pattern=parsePattern($('cbPat').value||'1 2 3 2 1');
+  const syl=($('cbSyl').value||'Ah').trim().slice(0,24),name=($('cbName').value||'Custom pattern').trim().slice(0,40);
+  return{id:'u'+Date.now(),cat:'custom',icon:'⭐',name,pattern,syl,beat:+$('cbTempo').value,zone:$('cbZone').value,stacc:$('cbStacc').checked,legato:!$('cbStacc').checked&&+$('cbTempo').value>=.42,
+    how:[`Pattern: ${($('cbPat').value||'1 2 3 2 1').trim()}`,`Sing on “${syl}”.`,'Your own exercise — adjust tempo with 🐢 / 🐇.']};
+}
+$('cbPreview').onclick=()=>{
+  try{const ex=cbBuild();ensureAudio();const r=Math.round((S.lo+S.hi)/2)-Math.round((Math.min(...ex.pattern)+Math.max(...ex.pattern))/2);
+    let t=ctx.currentTime+.05;ex.pattern.forEach(p=>{pianoNote(r+p,t,ex.stacc?ex.beat*.5:ex.beat*.92,.5,master);t+=ex.beat});$('cbMsg').textContent=`Previewing ${ex.pattern.length} notes from ${nn(r+ex.pattern[0])}`}
+  catch(e){$('cbMsg').textContent='⚠ '+e.message}
+};
+$('cbSave').onclick=()=>{
+  try{const ex=cbBuild();CUSTOM.push(ex);LS.set('custom',CUSTOM);renderCustom();renderList();$('cbMsg').textContent=`Saved “${ex.name}” — find it under Full library → Custom.`;award('builder');checkBadges()}
+  catch(e){$('cbMsg').textContent='⚠ '+e.message}
+};
+function renderCustom(){
+  $('customList').innerHTML=CUSTOM.length?CUSTOM.map(e=>`<div class="customitem"><span>⭐</span><b>${esc(e.name)}</b><span class="muted small">“${esc(e.syl)}” · ${e.pattern.length} notes</span><button class="gel sm" data-play="${e.id}">▶</button><button class="gel silver sm" data-del="${e.id}">✕</button></div>`).join(''):'<span class="muted small">No custom exercises yet.</span>';
+  $('customList').querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{setView('today');tab='lib';syncTabs();renderList();loadExercise(findEx(b.dataset.play))});
+  $('customList').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{CUSTOM=CUSTOM.filter(e=>e.id!==b.dataset.del);LS.set('custom',CUSTOM);renderCustom();renderList()});
+}
+
+/* =====================================================================
+   18. TOOLS · ACCURACY MAP & BACKUP
+   ===================================================================== */
+function renderAccMap(){
+  let tot=0,hitN=0;
+  buildKeys($('amPiano'),S.lo-3,S.hi+3,{decorate:(el,m)=>{
+    const s=NSTATS[m];
+    if(s&&s[1]>=20){
+      const r=s[0]/s[1];tot+=s[1];hitN+=s[0];
+      const col=r>=.8?'#3fcf5a':r>=.5?'#ffc93a':'#ff6f86';
+      el.style.background=isBlack(m)?`linear-gradient(180deg,${col},#0b1520)`:`linear-gradient(180deg,#fff,${col})`;
+      const c=s[3]?Math.round(s[2]/s[3]):0;
+      el.innerHTML=`<span class="heat">${Math.round(r*100)}%</span><span class="heat">${c===0?'±0':c<0?'♭'+(-c):'♯'+c}</span>`;
+    }else if(!isBlack(m)&&pc(m)===0)el.textContent=nn(m);
+  }});
+  $('amSum').textContent=tot?`${Math.round(hitN/tot*100)}% overall · ${tot.toLocaleString()} samples`:'sing with the mic on to fill this in';
+}
+$('amReset').onclick=()=>{if(!confirm('Clear the accuracy map?'))return;Object.keys(NSTATS).forEach(k=>delete NSTATS[k]);LS.set('nstats',NSTATS);renderAccMap()};
+$('bkExport').onclick=()=>{
+  saveLog();LS.set('nstats',NSTATS);
+  const data={app:'AeroVoice',version:2,exported:new Date().toISOString(),data:{}};
+  Object.keys(localStorage).filter(k=>k.startsWith('av_')).forEach(k=>data.data[k]=localStorage.getItem(k));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));a.download=`aerovoice-backup-${todayKey()}.json`;a.click();
+  toast('Backup downloaded');
+};
+$('bkImport').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const j=JSON.parse(r.result);if(j.app!=='AeroVoice')throw 0;if(!confirm('Replace all current data with this backup?'))return;
+    Object.keys(localStorage).filter(k=>k.startsWith('av_')).forEach(k=>localStorage.removeItem(k));
+    Object.entries(j.data).forEach(([k,v])=>{if(k.startsWith('av_'))localStorage.setItem(k,v)});location.reload()}catch(err){toast('That file isn\'t an AeroVoice backup.')}};
+  r.readAsText(f);
+};
+
+/* =====================================================================
+   19. JOURNAL
+   ===================================================================== */
+function feelButtons(container,onPick){
+  const cur=dayLog().feel;
+  container.innerHTML=FEELS.map(([v,e,l])=>`<button class="feel ${cur===v?'on':''}" data-v="${v}"><span>${e}</span>${l}</button>`).join('');
+  container.querySelectorAll('.feel').forEach(b=>b.onclick=()=>onPick(+b.dataset.v));
+}
+function setFeel(v){
+  const was=isGentle();dayLog().feel=v;saveLog();
+  feelButtons($('feelRow'),setFeel);
+  ROUTINE=todaysRoutine();renderHero();renderList();renderJournal();
+  if(isGentle()&&!was)toast('🌿 Gentle mode on for today — take it easy.');
+  else if(!isGentle()&&was)toast('Gentle mode off.');
+  award('checkin');checkBadges();
+}
+function renderDrops(){
+  const w=dayLog().water;
+  $('drops').innerHTML=Array.from({length:8},(_,i)=>`<button class="drop" data-i="${i}" aria-label="glass ${i+1}"><svg viewBox="0 0 36 44"><defs><radialGradient id="dg${i}" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="${i<w?'#7fe3ff':'#e8f6fd'}"/><stop offset="1" stop-color="${i<w?'#0b8fd6':'#b6cfdf'}"/></radialGradient></defs><path d="M18 2 C18 2 4 20 4 29 a14 14 0 0 0 28 0 C32 20 18 2 18 2Z" fill="url(#dg${i})" stroke="#fff" stroke-width="2"/><ellipse cx="13" cy="26" rx="3" ry="5" fill="#fff" opacity=".7"/></svg></button>`).join('');
+  $('waterLbl').textContent=w+' / 8 glasses';
+  $('drops').querySelectorAll('.drop').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;const L=dayLog();L.water=L.water===i+1?i:i+1;saveLog();renderDrops();if(L.water>=8)award('hydrated')});
+}
+let calMonth=new Date();calMonth.setDate(1);
+function renderCal(){
+  const y=calMonth.getFullYear(),mo=calMonth.getMonth();
+  $('calTitle').textContent=calMonth.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+  const first=new Date(y,mo,1).getDay(),days=new Date(y,mo+1,0).getDate(),done=new Set(LS.get('days',[]));
+  let h=['S','M','T','W','T','F','S'].map(d=>`<div class="dow">${d}</div>`).join('');
+  for(let i=0;i<first;i++)h+='<div class="day empty"></div>';
+  for(let d=1;d<=days;d++){
+    const k=keyOf(new Date(y,mo,d)),L=LOG[k],sec=L?L.sec:0,a=clamp(sec/900,0,1);
+    const bg=sec>0?`linear-gradient(180deg,rgba(139,227,58,${.25+a*.6}),rgba(25,181,240,${.25+a*.6}))`:'';
+    const f=L&&L.feel?FEELS[L.feel-1][1]:'';
+    h+=`<button class="day ${k===todayKey()?'today':''}" data-k="${k}" style="${bg?'background:'+bg:''}">${d}${f?`<em>${f}</em>`:''}${done.has(k)?'<span class="ck">✔</span>':''}</button>`;
+  }
+  $('cal').innerHTML=h;
+  $('cal').querySelectorAll('.day[data-k]').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.k,L=LOG[k];
+    if(!L||(!L.sec&&!L.feel&&!L.note&&!L.water)){$('calInfo').textContent=new Date(k+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})+' — no activity.';return}
+    $('calInfo').innerHTML=`<b>${new Date(k+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</b> · ${Math.round(L.sec/60)} min · ${L.feel?FEELS[L.feel-1][1]+' '+FEELS[L.feel-1][2]:'no check-in'} · 💧${L.water||0} · ${(L.ex||[]).length} exercises${done.has(k)?' · full routine ✔':''}${L.note?'<br>“'+esc(L.note)+'”':''}`;
+  });
+}
+function renderJournal(){
+  feelButtons($('feelRow'),setFeel);renderDrops();renderCal();
+  $('jNote').value=dayLog().note||'';
+  const bars=[];let mx=1;
+  for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const L=LOG[keyOf(d)];const m=L?L.sec/60:0;mx=Math.max(mx,m);bars.push([d,m])}
+  $('chart14').innerHTML=bars.map(([d,m])=>`<div class="c"><i>${m>=1?Math.round(m):''}</i><div style="height:${m/mx*100}%"></div><span>${d.toLocaleDateString(undefined,{weekday:'narrow'})}${d.getDate()}</span></div>`).join('');
+  const vals=Object.values(LOG);const tot=vals.reduce((a,L)=>a+(L.sec||0),0);
+  const feels=Object.entries(LOG).filter(([k,L])=>L.feel&&(Date.now()-new Date(k+'T12:00'))<30*864e5).map(([,L])=>L.feel);
+  $('jsTotal').textContent=Math.round(tot/60);$('jsSessions').textContent=vals.filter(L=>L.sec>=60).length;
+  $('jsFeel').textContent=feels.length?FEELS[Math.round(feels.reduce((a,b)=>a+b,0)/feels.length)-1][1]:'–';
+  const mb=LS.get('mptBest',0);$('jsMpt').textContent=mb?mb.toFixed(1)+'s':'–';
+  const pb=LS.get('popBest',0);$('jsPop').textContent=pb||'–';$('jsBest').textContent=streaks().best;
+}
+$('jNote').addEventListener('input',e=>{dayLog().note=e.target.value.slice(0,2000);logDirty=true});
+$('calPrev').onclick=()=>{calMonth.setMonth(calMonth.getMonth()-1);renderCal()};
+$('calNext').onclick=()=>{calMonth.setMonth(calMonth.getMonth()+1);renderCal()};
+
+/* =====================================================================
+   20. BADGES
+   ===================================================================== */
+const BADGES=[
+ ['first','🎤','First Note','Complete any exercise'],['routine','🌈','Full Spectrum','Finish an entire daily routine'],
+ ['streak3','🔥','Kindling','3-day streak'],['streak7','☄️','Wildfire','7-day streak'],['streak30','🌋','Volcanic','30-day streak'],
+ ['acc80','🎯','Sharpshooter','80%+ accuracy on an exercise'],['acc95','💎','Laser Pitch','95%+ accuracy on an exercise'],
+ ['pop10','🫧','Bubble Master','Pop all 10 bubbles in one game'],['popear','👂','Golden Ear','Pop 8+ bubbles in Ear mode'],
+ ['quiz10','🎼','Interval Ace','10/10 on the interval quiz'],['quizhard','🧠','Interval Sage','10/10 on the Hard set'],
+ ['mpt20','🐋','Whale Lungs','Sustain a note for 20 s'],['mpt30','🌊','Ocean Breath','Sustain a note for 30 s'],
+ ['explorer','🗺','Cartographer','Complete a Range Explorer sweep'],['builder','🛠','Composer','Create a custom exercise'],
+ ['recorder','📼','Self-Critic','Record a practice take'],['drone','🎻','Drone Zen','5 total minutes with the drone'],
+ ['keyfit','🔑','Key Master','Use Song Key Fit'],['checkin','🫧','Self-Aware','Do a voice check-in'],['hydrated','💧','Hydro Homie','Log 8 glasses of water in a day'],
+ ['min60','⏳','First Hour','Practice 60 total minutes'],['min300','⌛','Dedicated','Practice 300 total minutes'],
+ ['early','🌅','Early Bird','Finish an exercise before 8 am'],['night','🌌','Night Owl','Finish an exercise after 10 pm'],
+ ['library','📚','Librarian','Try every built-in exercise'],['theme','🎨','Decorator','Switch to a new theme']
+];
+function award(id){
+  const b=LS.get('badges',{});if(b[id])return;b[id]=todayKey();LS.set('badges',b);
+  const B=BADGES.find(x=>x[0]===id);if(B){setTimeout(()=>toast(`🏆 Badge unlocked: ${B[1]} ${B[2]}`,'gold'),600);bubbleBurst(20)}
+  if(view==='badges')renderBadges();
+}
+function checkBadges(){
+  const st=streaks();
+  if(LS.get('everDone',0)>0)award('first');if(st.total>0)award('routine');
+  if(st.best>=3)award('streak3');if(st.best>=7)award('streak7');if(st.best>=30)award('streak30');
+  const tot=Object.values(LOG).reduce((a,L)=>a+(L.sec||0),0);if(tot>=3600)award('min60');if(tot>=18000)award('min300');
+  const tried=new Set(LS.get('tried',[]));if(BUILTIN.every(e=>tried.has(e.id)))award('library');
+}
+function renderBadges(){
+  const b=LS.get('badges',{}),n=Object.keys(b).filter(k=>BADGES.some(x=>x[0]===k)).length;
+  $('badgeCount').textContent=`${n} / ${BADGES.length}`;$('badgeBar').style.width=(n/BADGES.length*100)+'%';
+  $('badges').innerHTML=BADGES.map(([id,ic,name,desc])=>`<div class="badge ${b[id]?'':'locked'}"><div class="med">${b[id]?ic:'🔒'}</div><b>${name}</b><small>${desc}</small>${b[id]?`<div class="when">✔ ${new Date(b[id]+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}</div>`:''}</div>`).join('');
+}
+
+/* =====================================================================
+   21. PROGRESS, HERO, LIST
+   ===================================================================== */
+function markDone(id){
+  doneToday.add(id);LS.set('done_'+todayKey(),[...doneToday]);
+  LS.set('everDone',LS.get('everDone',0)+1);
+  const L=dayLog();if(!L.ex.includes(id))L.ex.push(id);saveLog();
+  if(ROUTINE.every(e=>doneToday.has(e.id))){const days=new Set(LS.get('days',[]));days.add(todayKey());LS.set('days',[...days])}
+  renderList();renderHero();
+}
+function streaks(){
+  const days=new Set(LS.get('days',[]));
+  let d=new Date(),cur=0;
+  if(!days.has(keyOf(d)))d.setDate(d.getDate()-1);
+  while(days.has(keyOf(d))){cur++;d.setDate(d.getDate()-1)}
+  const sorted=[...days].sort();let best=0,run=0,prev=null;
+  sorted.forEach(s=>{const t=new Date(s+'T12:00');if(prev&&Math.round((t-prev)/864e5)===1)run++;else run=1;best=Math.max(best,run);prev=t});
+  return{cur,best,total:days.size};
+}
+function renderLesson(){
+  const i=((dayNum()+lessonOffset)%LESSONS.length+LESSONS.length)%LESSONS.length,L=LESSONS[i];
+  $('lessonTitle').textContent=L.t;$('lessonBody').textContent=L.b;$('lessonTip').textContent=L.tip;
+  $('lessonIdx').textContent=lessonOffset===0?`Today's lesson · ${i+1} of ${LESSONS.length}`:`Lesson ${i+1} of ${LESSONS.length}`;
+}
+function renderHero(){
+  const d=new Date();
+  $('todayLbl').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  $('heroTitle').textContent=isGentle()?'Gentle recovery day':['Breath & flow','Resonance day','Vowel clarity','Agility day','Range builder','Blend & mix','Easy maintenance'][dayNum()%7];
+  $('heroSub').textContent=`${ROUTINE.length} exercises (${{quick:'quick',standard:'standard',extended:'extended'}[S.len]} session), every note transposed to your voice.`;
+  $('voiceLbl').textContent=VOICES[S.voice]?VOICES[S.voice].label:'Custom';
+  $('rangeLo').textContent=nn(S.lo);$('rangeHi').textContent=nn(S.hi);
+  const f=dayLog().feel;$('feelChip').textContent=f?FEELS[f-1][1]+' '+FEELS[f-1][2]:'🫧 check in';
+  const n=ROUTINE.filter(e=>doneToday.has(e.id)).length;
+  $('ringLbl').textContent=n+'/'+ROUTINE.length;
+  $('ringArc').style.strokeDashoffset=251.3*(1-n/ROUTINE.length);
+  $('estTime').textContent='≈ '+fmtTime(ROUTINE.reduce((a,e)=>a+exDuration(e),0))+' at current tempo';
+  const st=streaks();$('streakN').textContent=st.cur;$('statDays').textContent=st.total;
+  $('statMin').textContent=Math.round(Object.values(LOG).reduce((a,L)=>a+(L.sec||0),0)/60);
+  const acc=LS.get('acc',[]);$('statAcc').textContent=acc.length?Math.round(acc.reduce((a,b)=>a+b,0)/acc.length)+'%':'–';
+  $('gentleBanner').classList.toggle('on',isGentle());
+  renderLesson();
+}
+function cardHTML(e,i){
+  const c=CATS[e.cat];
+  const desc=e.type==='breath'?e.phases.map(p=>p[1]).join('-')+' s · '+e.cycles+' cycles':`“${esc(sylText(e))}” · ${fmtTime(exDuration(e))}`;
+  return `<button class="excard ${doneToday.has(e.id)?'done':''} ${current&&current.id===e.id?'active':''}" data-id="${e.id}" style="--c1:${c.c1};--c2:${c.c2}">
+    <span class="num">${e.icon}</span>
+    <span class="t"><b>${i!=null?(i+1)+'. ':''}${esc(e.name)}</b><small><span class="cat" style="background:${c.col}">${c.label}</span>${desc}</small></span>
+    <span class="chk">${doneToday.has(e.id)?'✔':''}</span></button>`;
+}
+function renderList(){
+  let h;
+  if(tab==='today')h=ROUTINE.map((e,i)=>cardHTML(e,i)).join('');
+  else h=ORDER.concat(['custom']).map(c=>{const l=allEx().filter(e=>e.cat===c);return l.length?`<div class="catHead">${CATS[c].label} · ${l.length}</div>`+l.map(e=>cardHTML(e)).join(''):''}).join('');
+  $('exlist').innerHTML=h;
+  document.querySelectorAll('.excard').forEach(b=>b.onclick=()=>{routineMode=false;loadExercise(findEx(b.dataset.id))});
+}
+function syncTabs(){document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab===tab))}
+
+/* =====================================================================
+   22. SETTINGS, THEMES, CHECK-IN
+   ===================================================================== */
+function applyTheme(t){document.body.dataset.theme=t;$('themeColor').content={aqua:'#1aa3e8',eco:'#13a88a',night:'#06205a',sunset:'#ff7a59'}[t];
+  document.querySelectorAll('#themes button').forEach(b=>b.classList.toggle('on',b.dataset.theme===t))}
+let pendingTheme=S.theme;
+function openSettings(){
+  const v=$('sVoice');v.innerHTML=Object.entries(VOICES).map(([k,o])=>`<option value="${k}" ${k===S.voice?'selected':''}>${o.label}${o.lo?` (${nn(o.lo)}–${nn(o.hi)})`:''}</option>`).join('');
+  noteOptions($('sLow'),S.lo);noteOptions($('sHigh'),S.hi);
+  $('sStep').value=S.step;$('sDir').value=S.dir;$('sCue').value=S.cue;$('sVol').value=S.vol;$('sVolLbl').textContent=S.vol+'%';$('sAuto').value=S.auto;
+  $('sLen').value=S.len;$('sGentle').value=S.gentle;$('sNames').value=S.names;pendingTheme=S.theme;applyTheme(S.theme);
+  $('settings').classList.add('on');
+}
+document.querySelectorAll('#themes button').forEach(b=>b.onclick=()=>{pendingTheme=b.dataset.theme;applyTheme(pendingTheme)});
+$('sVoice').onchange=e=>{const o=VOICES[e.target.value];if(o.lo){$('sLow').value=o.lo;$('sHigh').value=o.hi}};
+$('sLow').onchange=$('sHigh').onchange=()=>{$('sVoice').value='custom'};
+$('sVol').oninput=e=>{$('sVolLbl').textContent=e.target.value+'%';if(master)master.gain.value=e.target.value/100};
+function closeSettings(){
+  const lo=+$('sLow').value,hi=+$('sHigh').value;
+  if(hi-lo<7){toast('Range must span at least a 5th (7 semitones).');return}
+  if(pendingTheme!==S.theme&&pendingTheme!=='aqua')award('theme');
+  Object.assign(S,{voice:$('sVoice').value,lo,hi,step:+$('sStep').value,dir:$('sDir').value,cue:+$('sCue').value,vol:+$('sVol').value,auto:+$('sAuto').value,
+    len:$('sLen').value,gentle:$('sGentle').value,names:$('sNames').value,theme:pendingTheme});
+  saveS();$('settings').classList.remove('on');refreshAll();
+  toast(`Range set: ${nn(S.lo)} – ${nn(S.hi)}`);
+}
+function refreshAll(){
+  ROUTINE=todaysRoutine();renderHero();renderList();rxDrawSet();
+  noteOptions($('drNote'),+$('drNote').value||Math.round((S.lo+S.hi)/2),28,96);
+  if(current)loadExercise(current,{noScroll:true});else buildPiano();
+  if(view==='tools'){renderAccMap();kfCalc()}
+  if(view==='journal')renderJournal();
+}
+function openCheckin(then){
+  feelButtons($('ciRow'),v=>{$('checkin').classList.remove('on');setFeel(v);then&&then()});
+  $('ciSkip').onclick=()=>{$('checkin').classList.remove('on');then&&then()};
+  $('checkin').classList.add('on');
+}
+$('feelChip').style.cursor='pointer';$('feelChip').onclick=()=>openCheckin();
+
+/* =====================================================================
+   23. FX & UTILITIES
+   ===================================================================== */
+function toast(t,cls){const el=$('toast');el.textContent=t;el.className='toast on'+(cls?' '+cls:'');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),3000)}
+function bubbleBurst(n=24){
+  for(let i=0;i<n;i++){
+    const b=document.createElement('div');b.className='confetti bubble';const s=10+Math.random()*34;
+    Object.assign(b.style,{width:s+'px',height:s+'px',left:(window.innerWidth/2)+'px',top:(window.innerHeight*.55)+'px',bottom:'auto',animation:'none',transition:'transform 1.4s cubic-bezier(.1,.7,.3,1),opacity 1.4s'});
+    document.body.appendChild(b);
+    requestAnimationFrame(()=>{b.style.transform=`translate(${(Math.random()-.5)*window.innerWidth*.9}px,${-Math.random()*window.innerHeight*.6-60}px)`;b.style.opacity='0'});
+    setTimeout(()=>b.remove(),1500);
+  }
+}
+function buildScene(){
+  const sc=$('scene');
+  for(let i=0;i<5;i++){const c=document.createElement('div');c.className='cloud';const w=140+Math.random()*220;
+    Object.assign(c.style,{width:w+'px',height:w*.32+'px',top:(4+Math.random()*34)+'%',left:'0',animationDuration:(70+Math.random()*80)+'s',animationDelay:(-Math.random()*150)+'s',opacity:.7+Math.random()*.3});sc.appendChild(c)}
+  const nB=window.innerWidth<600?14:26;
+  for(let i=0;i<nB;i++){const b=document.createElement('div');b.className='bubble';const s=14+Math.random()*80;
+    Object.assign(b.style,{width:s+'px',height:s+'px',left:Math.random()*100+'%',animationDuration:(14+Math.random()*22)+'s',animationDelay:(-Math.random()*30)+'s'});sc.appendChild(b)}
+  for(let i=0;i<14;i++){const s=document.createElement('div');s.className='sparkle';
+    Object.assign(s.style,{left:Math.random()*100+'%',top:(62+Math.random()*36)+'%',animationDelay:(Math.random()*3)+'s'});sc.appendChild(s)}
+  for(let i=0;i<70;i++){const s=document.createElement('div');s.className='star';
+    Object.assign(s.style,{left:Math.random()*100+'%',top:Math.random()*55+'%',animationDelay:(Math.random()*4)+'s'});sc.appendChild(s)}
+}
+async function requestWake(){try{if('wakeLock' in navigator)wakeLock=await navigator.wakeLock.request('screen')}catch(e){}}
+function releaseWake(){try{wakeLock&&wakeLock.release()}catch(e){}wakeLock=null}
+async function detectNote(which){
+  const msg=$(which==='low'?'detLowMsg':'detHighMsg');
+  if(!(await enableMic())){msg.textContent='Mic not available.';return}
+  const vals=[];msg.textContent='Listening… hold a steady “ah”';
+  const t0=performance.now();
+  await new Promise(res=>{(function loop(){if(curPitch!==null)vals.push(curPitch);if(performance.now()-t0<3000)requestAnimationFrame(loop);else res()})()});
+  if(vals.length<15){msg.textContent='Didn\'t catch that — sing a bit louder and try again.';return}
+  vals.sort((a,b)=>a-b);const med=Math.round(vals[vals.length>>1]);
+  $(which==='low'?'sLow':'sHigh').value=med;$('sVoice').value='custom';
+  msg.textContent=`Heard ${nn(med)} ✔`;
+}
+
+/* =====================================================================
+   24. NAVIGATION & WIRING
+   ===================================================================== */
+function setView(v){
+  view=v;
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='view-'+v));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
+  if(v!=='today'&&playing&&current&&current.type!=='breath')pausePlayback();
+  if(v==='tools'){renderAccMap();kfCalc();renderCustom()}
+  if(v==='journal')renderJournal();
+  if(v==='badges'){checkBadges();renderBadges()}
+  if(v==='train'){rxDrawSet();mptRenderBars();if(!$('quizGrid').children.length)quizRender()}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+
+$('playBtn').onclick=()=>{if(!current)loadExercise(ROUTINE[0],{noScroll:true});if(playing){current.type==='breath'?stopPlayback(true):pausePlayback()}else startPlayback()};
+$('stopBtn').onclick=()=>{stopPlayback(true);routineMode=false;if(current)loadExercise(current,{noScroll:true})};
+$('nextBtn').onclick=()=>{if(!current)return;
+  if(current.type!=='breath'&&playing){const r=currentRep();stopPlayback(false);repIdx=Math.min(reps.length,r+1);if(repIdx<reps.length)startPlayback();else finishExercise();return}
+  const list=routineMode||tab==='today'?ROUTINE:allEx();const i=list.findIndex(e=>e.id===current.id);if(i>-1&&i<list.length-1)loadExercise(list[i+1],{noScroll:true})};
+$('prevBtn').onclick=()=>{if(!current)return;
+  if(current.type!=='breath'&&playing){const r=currentRep();stopPlayback(false);repIdx=Math.max(0,r-1);startPlayback();return}
+  const list=routineMode||tab==='today'?ROUTINE:allEx();const i=list.findIndex(e=>e.id===current.id);if(i>0)loadExercise(list[i-1],{noScroll:true})};
+const setTempo=d=>{S.tempo=clamp(Math.round((S.tempo+d)*100)/100,.6,1.5);saveS();$('tempoLbl').textContent='tempo '+Math.round(S.tempo*100)+'%';renderHero();if(current&&!playing)loadExercise(current,{noScroll:true})};
+$('tempoDown').onclick=()=>setTempo(-.1);$('tempoUp').onclick=()=>setTempo(.1);
+$('loopBtn').onclick=()=>{loopKey=!loopKey;$('loopBtn').classList.toggle('on',loopKey);toast(loopKey?'Looping the current key':'Loop off')};
+$('markDone').onclick=()=>{if(current){markDone(current.id);checkBadges();toast('Marked done ✔')}};
+$('micBtn').onclick=$('micPill').onclick=()=>micOn?disableMic():enableMic();
+$('startRoutine').onclick=()=>{
+  const go=()=>{routineMode=true;const next=ROUTINE.find(e=>!doneToday.has(e.id))||ROUTINE[0];loadExercise(next,{autoplay:true})};
+  if(!dayLog().feel&&S.gentle==='auto')openCheckin(go);else go();
+};
+$('lPrev').onclick=()=>{lessonOffset--;renderLesson()};$('lNext').onclick=()=>{lessonOffset++;renderLesson()};
+$('openSettings').onclick=openSettings;$('closeSettings').onclick=closeSettings;
+$('settings').onclick=e=>{if(e.target.id==='settings')closeSettings()};
+$('checkin').onclick=e=>{if(e.target.id==='checkin')$('checkin').classList.remove('on')};
+$('detLow').onclick=()=>detectNote('low');$('detHigh').onclick=()=>detectNote('high');
+$('resetProg').onclick=()=>{if(!confirm('Reset streaks, journal, badges, scores and the accuracy map? (Settings and custom exercises are kept.)'))return;
+  Object.keys(localStorage).filter(k=>k.startsWith('av_')&&!['av_settings','av_custom'].includes(k)).forEach(k=>localStorage.removeItem(k));location.reload()};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;syncTabs();renderList()});
+document.addEventListener('keydown',e=>{
+  if(['SELECT','INPUT','TEXTAREA'].includes(e.target.tagName)||document.querySelector('.modal.on'))return;
+  if(view==='today'){if(e.code==='Space'){e.preventDefault();$('playBtn').click()}if(e.code==='ArrowRight')$('nextBtn').click();if(e.code==='ArrowLeft')$('prevBtn').click()}
+  if(e.key>='1'&&e.key<='5'&&e.altKey)setView(['today','train','tools','journal','badges'][+e.key-1]);
+});
+setInterval(()=>{const k=todayKey();if(k!==renderHero._k){renderHero._k=k;ROUTINE=todaysRoutine();doneToday=new Set(LS.get('done_'+k,[]));renderHero();renderList()}},60000);renderHero._k=todayKey();
+
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').classList.remove('hidden')});
+$('installBtn').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('installBtn').classList.add('hidden')};
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+/* =====================================================================
+   25. BOOT
+   ===================================================================== */
+applyTheme(S.theme);
+$('tempoLbl').textContent='tempo '+Math.round(S.tempo*100)+'%';
+noteOptions($('drNote'),Math.round((S.lo+S.hi)/2));kfInit();
+buildScene();renderHero();renderList();buildPiano();renderCustom();checkBadges();
+if(!LS.get('settings',null))setTimeout(()=>{openSettings();toast('Welcome! Set your vocal range to begin.')},500);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
